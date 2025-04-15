@@ -9,6 +9,7 @@ const My = () => {
         <View style={styles.header}>
           <Text style={styles.title}>我的页面</Text>
         </View>
+        
 
         {/* 主要内容区域 */}
         <View style={styles.content}>
