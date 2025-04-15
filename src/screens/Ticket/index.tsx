@@ -21,9 +21,6 @@ const Ticket = () => {
           <TouchableOpacity onPress={() => {setUser({name: 'Ryan'})}}>
             <Text>设置用户</Text>
           </TouchableOpacity>
-          <Pressable onPress={() => {clearUser()}}>
-            <Text>清除用户</Text>
-          </Pressable>
         </View>
       </ScrollView>
     </SafeAreaView>
