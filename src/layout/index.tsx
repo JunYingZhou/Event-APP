@@ -23,13 +23,12 @@ const Layout = () => {
     route: { name: string };
   }): BottomTabNavigationOptions => ({
     headerShown: false,
-    tabBarActiveTintColor: '#007AFF',
+    tabBarActiveTintColor: '#E00842',
     tabBarInactiveTintColor:  '#8E8E93',
     tabBarIcon: ({ color }) => (
       <TabBarIcon color={color} name={route.name} />
     ),
   });
-
   return (
     <NavigationContainer>
       <Tab.Navigator screenOptions={screenOptions}>
