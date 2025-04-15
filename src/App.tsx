@@ -11,7 +11,7 @@ import {
 import {
   Colors,
 } from 'react-native/Libraries/NewAppScreen';
-import Layout from './layout';
+// import Layout from './layout';
 import RootNavigator from './navigation/RootNavigator';
 
 import { SafeAreaView, Platform } from 'react-native';
