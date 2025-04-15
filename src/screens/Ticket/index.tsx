@@ -1,7 +1,10 @@
 import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
-
+import { View, Text, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, Pressable } from 'react-native';
+import useUserStore from '../../store/useUserStore/index';
 const Ticket = () => {
+
+  const { user, setUser, clearUser } = useUserStore();
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContainer}>
@@ -14,6 +17,13 @@ const Ticket = () => {
         <View style={styles.content}>
           {/* 这里添加你的页面内容 */}
           <Text>这里是Ticket页面内容</Text>
+          <Text>当前用户: {user?.name}</Text>
+          <TouchableOpacity onPress={() => {setUser({name: 'zjy'})}}>
+            <Text>设置用户</Text>
+          </TouchableOpacity>
+          <Pressable onPress={() => {clearUser()}}>
+            <Text>清除用户</Text>
+          </Pressable>
         </View>
       </ScrollView>
     </SafeAreaView>
