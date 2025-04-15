@@ -11,7 +11,8 @@ import {
 import {
   Colors,
 } from 'react-native/Libraries/NewAppScreen';
-import Layout from './src/layout';
+import Layout from './layout';
+import RootNavigator from './navigation/RootNavigator';
 
 import { SafeAreaView, Platform } from 'react-native';
 
@@ -31,7 +32,8 @@ function App(): React.JSX.Element {
       ]}
     >
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <Layout />
+      {/* <Layout /> */}
+      <RootNavigator/>
     </SafeAreaView>
   );
 }

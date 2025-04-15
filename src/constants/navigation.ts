@@ -1,7 +1,9 @@
 export const NAVIGATION = {
     home: 'Home Screen',
     login: 'Login Screen',
-    profile: 'Profile Screen',
+    ticket: 'Ticket Screen',
+    my: 'My Screen',
+    
   };
   
   export const TABS = {

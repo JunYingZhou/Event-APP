@@ -1,7 +1,9 @@
 import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, SafeAreaView, ScrollView, Button } from 'react-native';
+import useUserStore from '../../store/useUserStore/index'
 
 const My = () => {
+  const { user, setUser, clearUser } = useUserStore();
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContainer}>
@@ -15,6 +17,7 @@ const My = () => {
         <View style={styles.content}>
           {/* 这里添加你的页面内容 */}
           <Text>这里是我的面内容</Text>
+          <Button title="退出登录" onPress={() => setUser(null)} />
         </View>
       </ScrollView>
     </SafeAreaView>
