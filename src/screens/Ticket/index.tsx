@@ -18,7 +18,7 @@ const Ticket = () => {
           {/* 这里添加你的页面内容 */}
           <Text>这里是Ticket页面内容</Text>
           <Text>当前用户: {user?.name}</Text>
-          <TouchableOpacity onPress={() => {setUser({name: 'zjy'})}}>
+          <TouchableOpacity onPress={() => {setUser({name: 'Ryan'})}}>
             <Text>设置用户</Text>
           </TouchableOpacity>
           <Pressable onPress={() => {clearUser()}}>
