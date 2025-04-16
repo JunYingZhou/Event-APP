@@ -1,52 +1,218 @@
-import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, Modal, Button } from 'react-native';
+import React, {use} from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  SafeAreaView,
+  ScrollView,
+  ImageBackground,
+  TouchableOpacity,
+  Modal,
+  Button,
+  Image,
+  Linking,
+  Alert,
+  ActivityIndicator,
+  RefreshControl,
+} from 'react-native';
+import {launchCamera} from 'react-native-image-picker';
 import useUserStore from '../../store/useUserStore/index';
-import {getUserInfo} from "../../api/test/index"
-import { useState } from 'react';
-const Ticket: React.FC  = () => {
+import useTokenStore from '../../store/useTokenStore/index';
+import {getUserInfo} from '../../api/test/index';
+import {useState, useEffect} from 'react';
+import QRCode from 'react-native-qrcode-svg';
+import CameraScreen from '../../components/CameraScreen'; // 确保路径正确
 
-  const { user, setUser, clearUser } = useUserStore();
+const Ticket: React.FC = () => {
+  const {user, setUser, clearUser} = useUserStore();
+  const {token, setToken, clearToken} = useTokenStore();
   const [isVisible, setVisible] = useState<boolean>(false);
   const [data, setData] = useState<any>('');
+  const [userId, setUserId] = useState<string>('');
+  const [userInfo, setUserInfo] = useState<object>({});
+  const [eventInfo, setEventInfo] = useState<any>(null);
+  const [index, setIndex] = useState<number>(1);
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [showCamera, setShowCamera] = useState(false); // 控制显示摄像头
 
-
-  const getUserInfoF = async() => {
+  const getUserInfoF = async () => {
+    // setLoading(true);
     let data = {
-      userEmail: "Jack-JK.Ye@aia.com",
-      Password: "123456"
+      userEmail: 'Jack-JK.Ye@aia.com',
+      Password: '123456',
+    };
+    let res = await getUserInfo(
+      data,
+      'https://prod-21.southeastasia.logic.azure.com/workflows/6d3cfd69182f413ebe203aec44998567/triggers/manual/paths/invoke/checkuser?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=2dxp8CR57GAiQcT4s_x1YeuJQZIi3Rf5c4VscbddkZY',
+    );
+    setUser(res.data?.result?.user_info);
+    setToken(res.data?.result?.token);
+    setData(res);
+    res && setVisible(false);
+    console.log('res', token);
+    // Alert.alert('提示', res.data?.result.token);
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    getUserInfoF();
+  }, []);
+
+  const DisplayScan = () => {
+    setVisible(true);
+    getUserInfoF();
+  };
+
+  const openAlipayScanner = async () => {
+    console.log('openAlipayScanner');
+    const url = 'alipays://platformapi/startapp?appId=20000056';
+    const supported = await Linking.canOpenURL(url);
+    console.log('supported', supported);
+    if (supported) {
+      Linking.openURL(url);
+    } else {
+      Alert.alert('提示', '未检测到支付宝 App，请先安装');
+      openVisualCamera();
     }
-   let res =  await getUserInfo(data, "/workflows/6d3cfd69182f413ebe203aec44998567/triggers/manual/paths/invoke/checkuser?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=2dxp8CR57GAiQcT4s_x1YeuJQZIi3Rf5c4VscbddkZY");
-    console.log('获取用户信息', res);
-    setData(res)
-    res && setVisible(false)
-  }
+  };
+
+  const openVisualCamera = () => {
+    setShowCamera(true); // 显示摄像头组件
+  };
+
+  const openCamera = () => {
+    const options: any = {
+      mediaType: 'photo',
+      cameraType: 'back',
+      saveToPhotos: true,
+    };
+
+    launchCamera(options, response => {
+      if (response.didCancel) {
+        console.log('用户取消了拍摄');
+      } else if (response.errorCode) {
+        console.error('摄像头打开失败:', response.errorMessage);
+      } else {
+        console.log('照片信息:', response.assets);
+      }
+    });
+  };
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+    // let res = await getUserInfoF();
+    console.log('@@@');
+    setRefreshing(false);
+  };
+
   return (
     <SafeAreaView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.scrollContainer}>
+      <ScrollView
+        contentContainerStyle={styles.scrollContainer}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            colors={['#d31145']}
+            tintColor="#d31145"
+          />
+        }>
         {/* 页面标题 */}
         <View style={styles.header}>
-          <Text style={styles.title}>Ticket页面</Text>
+          <Image
+            source={require('../../assets/image/AIALogo.png')}
+            style={{width: 26}}
+            resizeMode="contain"
+          />
         </View>
 
         {/* 主要内容区域 */}
         <View style={styles.content}>
           {/* 这里添加你的页面内容 */}
-          <Text>这里是Ticket页面内容</Text>
-          <Text>当前用户: {user?.name}</Text>
-          <TouchableOpacity onPress={() => {setUser({name: 'Ryan', id: 1})}}>
-            <Text>设置用户</Text>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={getUserInfoF}>
-            <Text>测试api</Text>
-          </TouchableOpacity>
+          <ImageBackground
+            source={require('../../assets/image/HomeBanner1.png')}
+            style={{
+              width: '100%',
+              height: 187,
+              justifyContent: 'flex-start',
+              alignItems: 'flex-start',
+            }}>
+            <Text
+              style={{
+                color: 'white',
+                fontSize: 16,
+                fontWeight: 400,
+                textAlign: 'center',
+                paddingLeft: 16,
+              }}>
+              AIA 2024 LEADERSHIP CONERENCE
+            </Text>
+          </ImageBackground>
+          <View style={styles.qr}>
+            <QRCode
+              value="https://example.com"
+              size={200}
+              color="black"
+              backgroundColor="white"
+            />
+          </View>
+          <Text style={styles.text}>{user.user_full_name}</Text>
+          <Text style={styles.text}>Group {user.user_entity}</Text>
+          <View style={styles.operation}>
+            <TouchableOpacity
+              style={styles.btns}
+              onPress={() => {
+                setIndex(1);
+              }}>
+              <Image
+                source={
+                  index === 1
+                    ? require('../../assets/image/QRcodeRed.png')
+                    : require('../../assets/image/QRcode.png')
+                }
+                style={{width: 26}}
+                resizeMode="contain"
+              />
+              {/* <Text style={{color: 'black', fontSize: 16, fontWeight: 400}}>Cancel</Text> */}
+              <Text style={styles.btnText}>QR</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.btns}
+              onPress={() => {
+                openAlipayScanner();
+              }}>
+              <Image
+                source={
+                  index === 1
+                    ? require('../../assets/image/Scan.png')
+                    : require('../../assets/image/Scan.png')
+                }
+                style={{width: 26}}
+                resizeMode="contain"
+              />
+              <Text style={styles.btnText}>Scan</Text>
+            </TouchableOpacity>
+          </View>
         </View>
-        <Modal visible={isVisible} onRequestClose={() => setVisible(false)}>
+      </ScrollView>
+      {/* <Modal visible={isVisible} onRequestClose={() => setVisible(false)}>
           <View style={styles.modalContainer}>
             <Text>Hello! {data} 👋</Text>
             <Button title="关闭" onPress={() => setVisible(false)} />
           </View>
+        </Modal> */}
+      <Modal visible={loading} transparent={true} animationType="none">
+        <View style={styles.loadingOverlay}>
+          <ActivityIndicator size="large" color="#d31145" />
+          <Text style={{marginTop: 10, color: '#fff'}}>加载中...</Text>
+        </View>
+      </Modal>
+      {showCamera && (
+        <Modal visible={true} animationType="slide">
+          <CameraScreen onClose={() => setShowCamera(false)} />
         </Modal>
-      </ScrollView>
+      )}
     </SafeAreaView>
   );
 };
@@ -58,13 +224,22 @@ const styles = StyleSheet.create({
   },
   scrollContainer: {
     flexGrow: 1,
-    paddingHorizontal: 16,
+    // paddingHorizontal: 16,
   },
   header: {
-    paddingVertical: 20,
-    borderBottomWidth: 1,
-    borderBottomColor: '#eee',
-    marginBottom: 20,
+    // paddingVertical: 20,
+    // borderBottomWidth: 1,
+    // borderBottomColor: '#eee',
+    // marginBottom: 20,
+    width: '100%',
+    display: 'flex',
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    minHeight: 48,
+    color: '#fff',
+    backgroundColor: '#d31145',
+    paddingHorizontal: 16, // 左右边距
   },
   title: {
     fontSize: 24,
@@ -75,12 +250,61 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingBottom: 20,
   },
+  qr: {
+    // backgroundColor: "blue",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 200,
+    marginBottom: 30,
+  },
   modalContainer: {
     backgroundColor: 'white',
     padding: 20,
     borderRadius: 10,
     margin: 20,
   },
+  text: {
+    // color: 'red',
+    fontSize: 24,
+    textAlign: 'center',
+    // marginTop: 30
+  },
+  operation: {
+    marginTop: 80,
+    width: '100%',
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    fontWeight: 600,
+    borderBlockColor: '#d31145',
+  },
+  btns: {
+    display: 'flex',
+    flexDirection: 'row',
+    width: 140,
+    height: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+    fontWeight: 600,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#333d47',
+  },
+  btnText: {
+    fontWeight: 600,
+    fontSize: 16,
+    color: '#333d47',
+  },
+  loadingOverlay: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.5)', // 半透明遮罩
+  },
 });
 
-export default Ticket
+export default Ticket;

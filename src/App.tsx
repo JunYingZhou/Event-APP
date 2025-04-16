@@ -17,7 +17,8 @@ import RootNavigator from './navigation/RootNavigator';
 import { SafeAreaView, Platform } from 'react-native';
 
 function App(): React.JSX.Element {
-  const isDarkMode = useColorScheme() === 'dark';
+  const isDarkMode = useColorScheme() === 'light';
+  console.log('mode: ', isDarkMode)
 
   const backgroundStyle = {
     backgroundColor: isDarkMode ? Colors.darker : Colors.lighter,
@@ -25,15 +26,19 @@ function App(): React.JSX.Element {
   };
 
   return (
-    <SafeAreaView 
-      style={[
-        { flex: 1 },
-        Platform.OS === 'android' && { paddingTop: StatusBar.currentHeight }
-      ]}
+    <SafeAreaView
+      style={{
+        flex: 1,
+        backgroundColor: backgroundStyle.backgroundColor,
+        paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
+      }}
     >
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      {/* <Layout /> */}
-      <RootNavigator/>
+      <StatusBar
+        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
+        backgroundColor={backgroundStyle.backgroundColor}
+        translucent={false}
+      />
+      <RootNavigator />
     </SafeAreaView>
   );
 }

@@ -20,6 +20,7 @@ export class NetworkService {
     this.client = axios.create({
       baseURL,
       headers,
+      timeout: 5000,
     });
 
     this.client.interceptors.response.use(resInterceptor.onFulfill, resInterceptor.onReject);

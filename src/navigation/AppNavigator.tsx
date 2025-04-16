@@ -3,6 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { useTheme } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import type { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs';
+import { useColorScheme } from 'react-native';
 
 // Screens
 import Home from '../screens/Home';
@@ -16,6 +17,9 @@ const Tab = createBottomTabNavigator();
 
 const AppNavigator = () => {
   // const { colors } = useTheme();
+
+  const isDarkMode = useColorScheme() === 'light';
+
   
   const screenOptions = ({
     route
@@ -28,6 +32,10 @@ const AppNavigator = () => {
     tabBarIcon: ({ color }) => (
       <TabBarIcon color={color} name={route.name} />
     ),
+    tabBarStyle: {
+      backgroundColor: isDarkMode ? '#1e1e1e' : '#fff',
+      borderTopColor: 'transparent',
+    }
   });
   return (
     // <NavigationContainer>
