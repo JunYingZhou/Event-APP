@@ -14,6 +14,7 @@ import {
   Alert,
   ActivityIndicator,
   RefreshControl,
+  TextInput,
 } from 'react-native';
 import {launchCamera} from 'react-native-image-picker';
 import useUserStore from '../../store/useUserStore/index';
@@ -21,7 +22,9 @@ import useTokenStore from '../../store/useTokenStore/index';
 import {getUserInfo} from '../../api/test/index';
 import {useState, useEffect} from 'react';
 import QRCode from 'react-native-qrcode-svg';
-import CameraScreen from '../../components/CameraScreen'; // 确保路径正确
+import CameraScreen from '../../components/CameraScreen';
+import * as Keychain from 'react-native-keychain';
+
 
 const Ticket: React.FC = () => {
   const {user, setUser, clearUser} = useUserStore();
@@ -73,9 +76,32 @@ const Ticket: React.FC = () => {
       Linking.openURL(url);
     } else {
       Alert.alert('提示', '未检测到支付宝 App，请先安装');
-      openVisualCamera();
+      openCamera();
     }
   };
+
+  const testKeyChain = async () => {
+    // await Keychain.setGenericPassword('myUsername', 'myPassword');
+    // const credentials = await Keychain.getGenericPassword();
+    await Keychain.setGenericPassword('username', 'password', {
+      accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY, // 支持指纹/Face ID
+      accessible: Keychain.ACCESSIBLE.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
+      authenticationPrompt: {
+        title: '请验证指纹/Face ID'
+      },
+    });
+  }
+
+  const getKeyChain = async () => {
+    await Keychain.getGenericPassword({
+      authenticationPrompt: {
+        title: '请验证以解锁',
+        subtitle: '使用 Face ID / 指纹',
+        description: '访问敏感信息需要验证',
+        cancel: '取消'
+      }
+    });
+  }
 
   const openVisualCamera = () => {
     setShowCamera(true); // 显示摄像头组件
@@ -194,14 +220,30 @@ const Ticket: React.FC = () => {
               <Text style={styles.btnText}>Scan</Text>
             </TouchableOpacity>
           </View>
+          <View style={styles.operation}>
+            {/* <TextInput
+              style={{width: 140, height: 40, borderRadius: 12, borderWidth: 1, borderColor: '#333d47', paddingLeft: 10}}
+              placeholder="Enter text"
+              value={userId}
+              onChangeText={setUserId}
+            /> */}
+            <TouchableOpacity
+              style={styles.btns}
+              onPress={() => {
+                testKeyChain(); // 打开摄像头
+              }}>
+                <Text style={styles.btnText}>Set KeyChain</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.btns}
+              onPress={() => {
+                getKeyChain(); // 打开摄像头
+              }}>
+                <Text style={styles.btnText}>Get KeyChain</Text>
+            </TouchableOpacity>
+          </View>
         </View>
       </ScrollView>
-      {/* <Modal visible={isVisible} onRequestClose={() => setVisible(false)}>
-          <View style={styles.modalContainer}>
-            <Text>Hello! {data} 👋</Text>
-            <Button title="关闭" onPress={() => setVisible(false)} />
-          </View>
-        </Modal> */}
       <Modal visible={loading} transparent={true} animationType="none">
         <View style={styles.loadingOverlay}>
           <ActivityIndicator size="large" color="#d31145" />
