@@ -15,15 +15,19 @@ import {
   ActivityIndicator,
   RefreshControl,
   TextInput,
+  PermissionsAndroid
 } from 'react-native';
 import {launchCamera} from 'react-native-image-picker';
 import useUserStore from '../../store/useUserStore/index';
 import useTokenStore from '../../store/useTokenStore/index';
-import {getUserInfo} from '../../api/test/index';
+import {getUserInfo} from '../../api/user/index';
 import {useState, useEffect} from 'react';
 import QRCode from 'react-native-qrcode-svg';
 import CameraScreen from '../../components/CameraScreen';
 import * as Keychain from 'react-native-keychain';
+import { useNavigation } from '@react-navigation/native';
+import { NAVIGATION } from '../../constants/navigation';
+
 
 
 const Ticket: React.FC = () => {
@@ -35,26 +39,31 @@ const Ticket: React.FC = () => {
   const [userInfo, setUserInfo] = useState<object>({});
   const [eventInfo, setEventInfo] = useState<any>(null);
   const [index, setIndex] = useState<number>(1);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
-  const [showCamera, setShowCamera] = useState(false); // 控制显示摄像头
+  const [showCamera, setShowCamera] = useState(false); 
+  const navigation = useNavigation();
+
 
   const getUserInfoF = async () => {
-    // setLoading(true);
+    // if (token) {
+    //   console.log('token', token);
+    //   return;
+    // }
+    setLoading(true);
     let data = {
       userEmail: 'Jack-JK.Ye@aia.com',
       Password: '123456',
     };
     let res = await getUserInfo(
       data,
-      '/workflows/6d3cfd69182f413ebe203aec44998567/triggers/manual/paths/invoke/checkuser?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=2dxp8CR57GAiQcT4s_x1YeuJQZIi3Rf5c4VscbddkZY',
+      'https://prod-21.southeastasia.logic.azure.com/workflows/6d3cfd69182f413ebe203aec44998567/triggers/manual/paths/invoke/checkuser?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=2dxp8CR57GAiQcT4s_x1YeuJQZIi3Rf5c4VscbddkZY',
     );
     setUser(res.data?.result?.user_info);
     setToken(res.data?.result?.token);
     setData(res);
     res && setVisible(false);
     console.log('res token', res.data?.result?.token, token, user);
-    // Alert.alert('提示', res.data?.result.token);
     setLoading(false);
   };
 
@@ -107,6 +116,29 @@ const Ticket: React.FC = () => {
     setShowCamera(true); // 显示摄像头组件
   };
 
+  const requestCameraPermission = async () => {
+    try {
+      const granted = await PermissionsAndroid.request(
+        PermissionsAndroid.PERMISSIONS.CAMERA,
+        {
+          title: "App Camera Permission",
+          message:"App needs access to your camera ",
+          buttonNeutral: "Ask Me Later",
+          buttonNegative: "Cancel",
+          buttonPositive: "OK"
+        }
+      );
+      if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+        console.log("Camera permission given");
+        openCamera();
+      } else {
+        console.log("Camera permission denied");
+      }
+    } catch (err) {
+      console.warn(err);
+    }
+  };
+
   const openCamera = () => {
     const options: any = {
       mediaType: 'photo',
@@ -116,14 +148,16 @@ const Ticket: React.FC = () => {
 
     launchCamera(options, response => {
       if (response.didCancel) {
-        console.log('用户取消了拍摄');
+        console.log('user canceled');
       } else if (response.errorCode) {
-        console.error('摄像头打开失败:', response.errorMessage);
+        console.error('open camera failed:', response.errorMessage);
       } else {
-        console.log('照片信息:', response.assets);
+        console.log('image info:', response.assets);
       }
     });
   };
+
+  
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -131,6 +165,18 @@ const Ticket: React.FC = () => {
     console.log('@@@');
     setRefreshing(false);
   };
+
+  const goToAgenda = () => {
+    try {
+      console.log('goToAgenda', NAVIGATION.agenda);
+      navigation.navigate('Ticket', { screen: 'Agenda Screen' });
+      console.log('goToAgenda111', NAVIGATION.agenda);
+
+    } catch (error) {
+      console.log('error', error);
+    }
+
+  }
 
   return (
     <SafeAreaView style={styles.container}>
@@ -206,7 +252,7 @@ const Ticket: React.FC = () => {
             <TouchableOpacity
               style={styles.btns}
               onPress={() => {
-                openAlipayScanner();
+                requestCameraPermission();
               }}>
               <Image
                 source={
@@ -219,14 +265,24 @@ const Ticket: React.FC = () => {
               />
               <Text style={styles.btnText}>Scan</Text>
             </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.btns}
+              onPress={() => {
+                goToAgenda();
+              }}>
+              <Image
+                source={
+                  index === 1
+                    ? require('../../assets/image/Scan.png')
+                    : require('../../assets/image/Scan.png')
+                }
+                style={{width: 26}}
+                resizeMode="contain"
+              />
+              <Text style={styles.btnText}>test</Text>
+            </TouchableOpacity>
           </View>
-          <View style={styles.operation}>
-            {/* <TextInput
-              style={{width: 140, height: 40, borderRadius: 12, borderWidth: 1, borderColor: '#333d47', paddingLeft: 10}}
-              placeholder="Enter text"
-              value={userId}
-              onChangeText={setUserId}
-            /> */}
+          {/* <View style={styles.operation}>
             <TouchableOpacity
               style={styles.btns}
               onPress={() => {
@@ -241,7 +297,7 @@ const Ticket: React.FC = () => {
               }}>
                 <Text style={styles.btnText}>Get KeyChain</Text>
             </TouchableOpacity>
-          </View>
+          </View> */}
         </View>
       </ScrollView>
       <Modal visible={loading} transparent={true} animationType="none">

@@ -3,6 +3,7 @@ export const NAVIGATION = {
     login: 'Login Screen',
     ticket: 'Ticket Screen',
     my: 'My Screen',
+    agenda: 'Agenda Screen',
     
   };
   
