@@ -50,7 +50,7 @@ const Agenda: React.FC = () => {
     console.log('getAllListF');
     setLoading(true);
     let res = await getAllList(
-      'https://graph.microsoft.com/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists',
+      '/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists',
     );
     console.log('1', res);
     let tempData = res.data.value;
@@ -66,7 +66,7 @@ const Agenda: React.FC = () => {
   const getAgendaListF = async () => {
     const agendaId = await AsyncStorage.getItem('agendaId');
     let res = await getAgendaList(
-      `https://graph.microsoft.com/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists/${agendaId}/items?$select=*&expand=fields`,
+      `/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists/${agendaId}/items?$select=*&expand=fields`,
     );
     let agendaList = res.data.value;
     let agendaDateList: any = [];
@@ -96,6 +96,7 @@ const Agenda: React.FC = () => {
   const onRefresh = async () => {
     setRefreshing(true);
     // let res = await getUserInfoF();
+    getAgendaListF();
     console.log('@@@');
     setRefreshing(false);
   };
@@ -236,7 +237,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     width: '100%',
     // paddingHorizontal: 16,
-    marginBottom: 40,
+    marginBottom: 40
     // marginTop: 16,
   },
 

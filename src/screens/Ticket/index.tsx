@@ -161,7 +161,7 @@ const Ticket: React.FC = () => {
 
   const onRefresh = async () => {
     setRefreshing(true);
-    // let res = await getUserInfoF();
+    getUserInfoF();
     console.log('@@@');
     setRefreshing(false);
   };
