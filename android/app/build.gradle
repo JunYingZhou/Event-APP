@@ -74,8 +74,8 @@ def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 
 
 project.ext.envConfigFiles = [
-        development: ".env.development",
-        production : ".env.production",
+        debug: ".env.development",
+        release : ".env.production",
         uat    : ".env.uat",
 ]
 
@@ -93,6 +93,8 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+        buildConfigField "String", "api_url", "\"${System.getenv("API_URL")}\""
+        resValue "string", "app_name", "\"${System.getenv("APP_NAME")}\""
     }
     signingConfigs {
         debug {

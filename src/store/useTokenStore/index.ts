@@ -3,12 +3,12 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { networkService } from '../../networking/index';
 interface State {
   token: string;
-  setToken: (token: string) => Promise<void>;
-  clearToken: () => Promise<void>;
+  setToken: (token: string) => void;
+  clearToken: () => void;
 }
 
 const useTokenStore = create<State>((set) => ({
-  token: '',
+  token: '123',
 
   setToken: async (token: string) => {
     set({ token });
@@ -41,5 +41,7 @@ const initializeTokenStore = async () => {
     console.error('Failed to load token from AsyncStorage:', error);
   }
 };
+
+initializeTokenStore();
 
 export default useTokenStore;

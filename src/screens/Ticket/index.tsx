@@ -47,13 +47,13 @@ const Ticket: React.FC = () => {
     };
     let res = await getUserInfo(
       data,
-      'https://prod-21.southeastasia.logic.azure.com/workflows/6d3cfd69182f413ebe203aec44998567/triggers/manual/paths/invoke/checkuser?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=2dxp8CR57GAiQcT4s_x1YeuJQZIi3Rf5c4VscbddkZY',
+      '/workflows/6d3cfd69182f413ebe203aec44998567/triggers/manual/paths/invoke/checkuser?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=2dxp8CR57GAiQcT4s_x1YeuJQZIi3Rf5c4VscbddkZY',
     );
     setUser(res.data?.result?.user_info);
     setToken(res.data?.result?.token);
     setData(res);
     res && setVisible(false);
-    console.log('res', token);
+    console.log('res token', res.data?.result?.token, token, user);
     // Alert.alert('提示', res.data?.result.token);
     setLoading(false);
   };
@@ -177,7 +177,7 @@ const Ticket: React.FC = () => {
           </ImageBackground>
           <View style={styles.qr}>
             <QRCode
-              value="https://example.com"
+              value={user.user_id}
               size={200}
               color="black"
               backgroundColor="white"
