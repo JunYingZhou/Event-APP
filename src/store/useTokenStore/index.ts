@@ -8,12 +8,12 @@ interface State {
 }
 
 const useTokenStore = create<State>((set) => ({
-  token: '123',
+  token: '',
 
   setToken: async (token: string) => {
     set({ token });
     try {
-      await AsyncStorage.setItem('token', JSON.stringify(token));
+      await AsyncStorage.setItem('token', token);
       networkService.setAccessToken(token);
     } catch (error) {
       console.error('Failed to save token to AsyncStorage:', error);
@@ -35,7 +35,7 @@ const initializeTokenStore = async () => {
   try {
     const storedToken = await AsyncStorage.getItem('token');
     if (storedToken) {
-      useTokenStore.setState({ token: JSON.parse(storedToken) });
+      useTokenStore.setState({ token: storedToken });
     }
   } catch (error) {
     console.error('Failed to load token from AsyncStorage:', error);

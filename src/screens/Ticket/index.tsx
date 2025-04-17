@@ -46,25 +46,34 @@ const Ticket: React.FC = () => {
 
 
   const getUserInfoF = async () => {
-    // if (token) {
-    //   console.log('token', token);
-    //   return;
-    // }
-    setLoading(true);
-    let data = {
-      userEmail: 'Jack-JK.Ye@aia.com',
-      Password: '123456',
-    };
-    let res = await getUserInfo(
-      data,
-      'https://prod-21.southeastasia.logic.azure.com/workflows/6d3cfd69182f413ebe203aec44998567/triggers/manual/paths/invoke/checkuser?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=2dxp8CR57GAiQcT4s_x1YeuJQZIi3Rf5c4VscbddkZY',
-    );
-    setUser(res.data?.result?.user_info);
-    setToken(res.data?.result?.token);
-    setData(res);
-    res && setVisible(false);
-    console.log('res token', res.data?.result?.token, token, user);
-    setLoading(false);
+    try {
+      if (token) {
+        console.log('token', token);
+        return;
+      }
+      setLoading(true);
+      let data = {
+        userEmail: 'Jack-JK.Ye@aia.com',
+        Password: '123456',
+      };
+      let res = await getUserInfo(
+        data,
+        'https://prod-21.southeastasia.logic.azure.com/workflows/6d3cfd69182f413ebe203aec44998567/triggers/manual/paths/invoke/checkuser?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=2dxp8CR57GAiQcT4s_x1YeuJQZIi3Rf5c4VscbddkZY',
+      );
+      console.log("now",res)
+      setUser(res.data?.result?.user_info);
+      setToken(res.data?.result?.token);
+      setData(res);
+      res && setVisible(false);
+      console.log('res token', res.data?.result?.token, token, user);
+      setLoading(false); 
+      } catch (error: any) {
+          console.error('sign in failed', error)
+          Alert.alert("Failed", error.message)
+          setLoading(false); 
+
+      }
+
   };
 
   useEffect(() => {
@@ -223,14 +232,14 @@ const Ticket: React.FC = () => {
           </ImageBackground>
           <View style={styles.qr}>
             <QRCode
-              value={user.user_id}
+              value={user?.user_id}
               size={200}
               color="black"
               backgroundColor="white"
             />
           </View>
-          <Text style={styles.text}>{user.user_full_name}</Text>
-          <Text style={styles.text}>Group {user.user_entity}</Text>
+          <Text style={styles.text}>{user?.user_full_name}</Text>
+          <Text style={styles.text}>Group {user?.user_entity}</Text>
           <View style={styles.operation}>
             <TouchableOpacity
               style={styles.btns}
@@ -265,7 +274,7 @@ const Ticket: React.FC = () => {
               />
               <Text style={styles.btnText}>Scan</Text>
             </TouchableOpacity>
-            <TouchableOpacity
+            {/* <TouchableOpacity
               style={styles.btns}
               onPress={() => {
                 goToAgenda();
@@ -280,7 +289,7 @@ const Ticket: React.FC = () => {
                 resizeMode="contain"
               />
               <Text style={styles.btnText}>test</Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </View>
           {/* <View style={styles.operation}>
             <TouchableOpacity

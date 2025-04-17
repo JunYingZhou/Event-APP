@@ -1,13 +1,32 @@
-import { networkService } from '../../networking/index';
+import {networkService} from '../../networking/index';
 
 
-export function getUserInfo(data: any, url: string) {
-    return networkService.request<any>({
-      method: 'post',
-      url: url,
-      data: {
-        "user_identify": data.userEmail,
-        "user_pwd": data.Password
-      }
-    });
-  }
+export async function getUserInfo(data: any, url: string): Promise<any> {
+  return networkService.post<any>(url, {
+    user_identify: data.userEmail,
+    user_pwd: data.password,
+  });
+}
+
+export function getUserAvatar(url: string) {
+  return networkService.request<any>({
+    method: 'get',
+    url: url,
+  });
+}
+
+// export function UserSignIn(data: any, url: string) {
+//   return networkService.request<any>({
+//     method: 'post',
+//     url: url,
+//     data
+//   });
+// }
+
+export async function UserSignIn(data: any, url: string): Promise<any> {
+  return networkService.post<any>(url, {
+    user_identify: data.user_identify,
+    user_pwd: data.user_pwd,
+  });
+}
+

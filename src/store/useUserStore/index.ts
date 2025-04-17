@@ -10,10 +10,7 @@ interface State {
 
 
 const useUserStore = create<State>(set => ({
-  user: {
-    user_name: 'Jack',
-    ID: 1,
-  },
+  user: {},
 
 
   setUser: async user => {

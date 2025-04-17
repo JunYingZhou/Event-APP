@@ -1,7 +1,7 @@
-// src/networking/NetworkService.ts
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
-import { baseURL, headers } from '../networking/config';
+import { baseURL, headers, timeout } from '../networking/config';
 import { resInterceptor } from './interceptors';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 interface Config {
   baseURL: string;
@@ -16,16 +16,26 @@ interface ResponseInterceptor {
 export class NetworkService {
   private client: AxiosInstance;
 
-  constructor() {
-    console.log('Base URL:', baseURL);  // Log baseURL
-    console.log('Headers:', headers);   // Log headers
+  constructor(config: { baseURL?: string; headers?: Record<string, string>; timeout?: number } = {}) {
     this.client = axios.create({
-      baseURL, // Ensure baseURL is set correctly
-      headers,
-      timeout: 5000,
+      baseURL: baseURL,
+      headers: headers,
+      timeout: timeout,
     });
-    console.log('NetworkService initialized:', this.client);  // Log baseURL
+
     this.client.interceptors.response.use(resInterceptor.onFulfill, resInterceptor.onReject);
+
+    this.client.interceptors.request.use(
+      (config) => {
+        console.log('Request config:', config);
+        console.log('Authorization header:', config.headers.Authorization);
+        return config;
+      },
+      (error) => {
+        console.error('Request error:', error);
+        return Promise.reject(error);
+      }
+    );
   }
 
   setAccessToken(token: string): void {
@@ -36,20 +46,41 @@ export class NetworkService {
     delete this.client.defaults.headers.common['Authorization'];
   }
 
-  request<T = any>(config: AxiosRequestConfig): Promise<T> {
-    console.info('Request Config:', config); 
-    const { method, url, data, ...restConfig } = config;
-    return this.client.request<T>({
-      method,
-      url,
-      data,
-      ...restConfig,
-    }).catch((error) => {
-      if (error.code === 'ECONNABORTED') {
-        console.error('Request timed out');
-      }
-      throw error;  // Rethrow error after logging
-    });
+  async request<T = any>(config: AxiosRequestConfig): Promise<T> {
+    console.log('client', this.client);
+
+    // 从 AsyncStorage 获取 token
+    const token = await AsyncStorage.getItem('token');
+    // 创建新的 config 对象，避免修改原始 config
+    const modifiedConfig: AxiosRequestConfig = {
+      ...config,
+      headers: {
+        ...config.headers,
+        Authorization: token ? `Bearer ${token}` : undefined,
+        maxBodyLength: Infinity,
+      },
+    };
+
+    console.log('Request config with Authorization:', modifiedConfig);
+    return this.client.request<T>(modifiedConfig);
+  }
+
+  async get<T = any>(url: string, params?: any): Promise<T> {
+    console.log('get log', url);
+    return this.request<T>({ method: 'GET', url, params });
+  }
+
+  async post<T = any>(url: string, data?: any): Promise<T> {
+    console.log('post log', url, data);
+    return this.request<T>({ method: 'POST', url, data });
+  }
+
+  async put<T = any>(url: string, data?: any): Promise<T> {
+    return this.request<T>({ method: 'PUT', url, data });
+  }
+
+  async delete<T = any>(url: string): Promise<T> {
+    return this.request<T>({ method: 'DELETE', url });
   }
 }
 

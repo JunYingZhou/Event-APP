@@ -1,18 +1,33 @@
-import { strings } from '../localization';
+import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse, AxiosError } from 'axios';
+import { baseURL, headers } from '../networking/config';
+import { networkService } from './NetworkService';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const resInterceptor = {
-  onFulfill(response: any) {
-    return response;
-  },
-  onReject(error: any) {
-    if (error.response) {
-      return Promise.reject(error.response);
-    }
-
-    if (error.request) {
-      return Promise.reject({ error: strings.common.connectionError });
-    }
-
-    return Promise.reject(error);
-  },
+    onFulfill: (response: AxiosResponse) => {
+      console.log('Response fulfilled:', response.status, response.data);
+      return response.data;
+    },
+    onReject: (error: AxiosError) => {
+      console.error('Response rejected:', error);
+      const errorResponse = {
+        message: 'Unknown error occurred',
+        status: error.response?.status,
+        data: error,
+      };
+  
+      if (error.code === 'ECONNABORTED') {
+        errorResponse.message = 'Request timed out';
+      } else if (error.response) {
+        errorResponse.message = `Server error: ${error.response.status}`;
+      } else if (error.request) {
+        errorResponse.message = 'Network error: No response received';
+      } else if (errorResponse.status === 401){
+        AsyncStorage.removeItem('token')
+      }else {
+        errorResponse.message = error.message;
+      }
+  
+      return Promise.reject(errorResponse);
+    },
 };
