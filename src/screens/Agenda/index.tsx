@@ -26,6 +26,7 @@ import CameraScreen from '../../components/CameraScreen';
 import * as Keychain from 'react-native-keychain';
 import {networkService} from '@/networking';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useNavigation } from '@react-navigation/native';
 
 const Agenda: React.FC = () => {
   const {user, setUser, clearUser} = useUserStore();
@@ -40,7 +41,8 @@ const Agenda: React.FC = () => {
   const [index, setIndex] = useState<number>(1);
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
-  const [showCamera, setShowCamera] = useState(false); // 控制显示摄像头
+  const [showCamera, setShowCamera] = useState(false);
+  const navigation = useNavigation();
 
   const getAllListF = async () => {
     // setLoading(true);
@@ -103,6 +105,20 @@ const Agenda: React.FC = () => {
     setRefreshing(false);
   };
 
+  const goToAgendaItemList = async(item: any) => {
+    const state = {
+      time: item.fields.agande_level2,
+      theme: item.fields.agenda_time_theme,
+    };
+    console.log('@@@@@@', state)
+    await AsyncStorage.setItem('agendaItemListInfo', JSON.stringify(state))
+    navigation.navigate('Home', {
+      screen: 'agendaListItem Screen',
+      params: { ItemInfo: state },
+    });
+  };
+  
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView
@@ -151,7 +167,7 @@ const Agenda: React.FC = () => {
               agendaList.map((item, idx) => (
                 <View key={idx} style={{width: '100%', paddingHorizontal: 16}}>
                   <TouchableOpacity
-                    onPress={() => console.log('点击详情', idx)}>
+                    onPress={() => goToAgendaItemList(item)}>
                     <View style={styles.item}>
                       <View
                         style={{

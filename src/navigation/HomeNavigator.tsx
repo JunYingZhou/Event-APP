@@ -4,6 +4,7 @@ import { NAVIGATION } from '../constants/navigation';
 import Home from '../screens/Home';
 import EventList from '../screens/EventList';
 import Agenda from '../screens/Agenda';
+import AgendaListItem from '../screens/AgendaListItem';
 const Stack = createNativeStackNavigator();
 
 const HomeNavigator = () => {
@@ -15,9 +16,8 @@ const HomeNavigator = () => {
     <Stack.Navigator>
       <Stack.Screen name={NAVIGATION.eventList} component={EventList} options={defaultScreenOptions} />
       <Stack.Screen name={NAVIGATION.home} component={Home} options={defaultScreenOptions} />
-            <Stack.Screen name={NAVIGATION.agenda} component={Agenda} 
-            options={defaultScreenOptions}
-            />
+      <Stack.Screen name={NAVIGATION.agenda} component={Agenda} options={defaultScreenOptions}/>
+      <Stack.Screen name={NAVIGATION.agendaListItem} component={AgendaListItem} options={defaultScreenOptions}/>
     </Stack.Navigator>
   );
 }

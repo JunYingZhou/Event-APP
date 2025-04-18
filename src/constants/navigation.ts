@@ -4,7 +4,8 @@ export const NAVIGATION = {
     ticket: 'Ticket Screen',
     my: 'My Screen',
     agenda: 'Agenda Screen',
-    eventList: 'eventList Screen'
+    eventList: 'eventList Screen',
+    agendaListItem: 'agendaListItem Screen'
   };
   
   export const TABS = {

@@ -151,7 +151,7 @@ const My: React.FC = () => {
       await getUserInfoF();
       const storedAvatar = await AsyncStorage.getItem('userPhoto');
       if (storedAvatar) setUserAvatar(storedAvatar);
-      if (user && token) await getUserAvatarF();
+      // if (user && token) await getUserAvatarF();
     };
     initialize();
   }, []);

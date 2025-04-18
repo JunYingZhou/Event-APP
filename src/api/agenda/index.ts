@@ -13,3 +13,11 @@ export function getAgendaList(url: string) {
     url: url,
   });
 }
+
+
+export function getAgendaListItem(url: string) {
+  return networkService.request<any>({
+    method: 'GET',
+    url: url,
+  });
+}
