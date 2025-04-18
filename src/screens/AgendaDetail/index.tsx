@@ -290,7 +290,7 @@ const styles = StyleSheet.create({
     gap: 20,
     flex: 1,
     flexWrap: 'wrap',
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
     marginTop: 10,
   },
   presenterImage: {width: 100, height: 100, borderRadius: 8},
