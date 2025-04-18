@@ -138,14 +138,17 @@ const AgendaListItem: React.FC<{ route: any }> = ({ route }) => {
     setRefreshing(false);
   };
 
-  const goToAgendaItemList = (item: any) => {
-    console.log('AgendaItem', item)
-    let state = {
+  const goToAgendaItemList = async(item: any) => {
+    const state = {
       time: item.fields.agande_level2,
-      theme: item.fields.agenda_time_theme
-    }
-    console.log('state inf0', state)
-    // navigation.navigate()
+      theme: item.fields.agenda_theme,
+    };
+    console.log('@@@@@@', item)
+    await AsyncStorage.setItem('agendaItemListInfo', JSON.stringify(state))
+    navigation.navigate('Home', {
+      screen: 'agendaDetail Screen',
+      params: { ItemInfo: item },
+    });
   }
 
   return (

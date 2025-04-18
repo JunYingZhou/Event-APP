@@ -5,7 +5,9 @@ export const NAVIGATION = {
     my: 'My Screen',
     agenda: 'Agenda Screen',
     eventList: 'eventList Screen',
-    agendaListItem: 'agendaListItem Screen'
+    agendaListItem: 'agendaListItem Screen',
+    agendaDetail: 'agendaDetail Screen'
+
   };
   
   export const TABS = {
