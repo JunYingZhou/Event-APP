@@ -11,7 +11,7 @@ interface TabBarIconProps {
 }
 
 const tabIcon = {
-    [TABS.home]: homeIcon,
+    [TABS.eventList]: homeIcon,
     [TABS.ticket]: ticketIcon,
     [TABS.my]: myIcon,
 }

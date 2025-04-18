@@ -10,19 +10,12 @@ export async function getUserInfo(data: any, url: string): Promise<any> {
 
 export function getUserAvatar(url: string) {
   return networkService.request<any>({
+    maxBodyLength: Infinity,
+    responseType:'blob',
     method: 'get',
     url: url,
   });
 }
-
-// export function UserSignIn(data: any, url: string) {
-//   return networkService.request<any>({
-//     method: 'post',
-//     url: url,
-//     data
-//   });
-// }
-
 export async function UserSignIn(data: any, url: string): Promise<any> {
   return networkService.post<any>(url, {
     user_identify: data.user_identify,

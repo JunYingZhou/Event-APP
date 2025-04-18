@@ -21,31 +21,31 @@ import { getMyEvent } from '../../api/event';
 import { useNavigation } from '@react-navigation/native';
 import { NAVIGATION } from '../../constants/navigation';
 import SignIn from '../../components/SignIn';
+import useEventStore from '../../store/useEventStore';
 
-const My: React.FC = () => {
+
+const Home: React.FC = () => {
   const { user, setUser, clearUser } = useUserStore();
+  const { eventInfo, setEventInfo, clearEventInfo } = useEventStore();
   const { token, setToken, clearToken } = useTokenStore();
   const [isVisible, setVisible] = useState<boolean>(false);
-  const [data, setData] = useState<any>('');
-  const [userId, setUserId] = useState<string>('');
-  const [userInfo, setUserInfo] = useState<object>({});
-  const [eventInfo, setEventInfo] = useState<any>(null);
   const [index, setIndex] = useState<number>(1);
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
-  const [showCamera, setShowCamera] = useState(false);
   const navigation = useNavigation();
-  const [showLogoutModal, setShowLogoutModal] = useState(false);
-  const [showSignInModal, setShowSignInModal] = useState(false);
   const [eventList, setEventList] = useState<any[]>([]);
+  // const [eventItem, setEventItem] = useState<any[]>([]);
 
-  useEffect(() => {
-    if (!user || !token) {
-      setShowSignInModal(true);
-    } else {
-      setShowSignInModal(false);
-    }
-  }, [user]);
+  const eventItems = [
+    {id: 1, img: require('../../assets/image/profile.png'), title: 'My Profile'},
+    {id: 1, img: require('../../assets/image/message.png'), title: 'Speakers'},
+    {id: 1, img: require('../../assets/image/agenda.png'), title: 'Agenda'},
+    {id: 1, img: require('../../assets/image/photo.png'), title: 'Event Photo Gallery'},
+    {id: 1, img: require('../../assets/image/hotel.png'), title: 'Hotel'},
+    {id: 1, img: require('../../assets/image/relatedContent.png'), title: 'Event Related'},
+
+  ]
+
 
   const getUserInfoF = async () => {
     try {
@@ -65,7 +65,7 @@ const My: React.FC = () => {
       setUser(res.data?.result?.user_info);
       setToken(res.data?.result?.token);
       await AsyncStorage.setItem('token', res.data?.result?.token); // Store token
-      setData(res);
+      // setData(res);
       res && setVisible(false);
       setLoading(false);
     } catch (error: any) {
@@ -97,8 +97,9 @@ const My: React.FC = () => {
 
   useEffect(() => {
     if (user && token) {
-      getMyEventList();
+      // getMyEventList();
     }
+    console.log("获取Item", eventInfo)
   }, [user, token]);
 
   const onRefresh = async () => {
@@ -109,11 +110,11 @@ const My: React.FC = () => {
   };
 
   const navigateToEvent = (event: any) => {
-    const eventInfo = {
-      eventId: event.event_id,
-      eventTitle: event.event_id_x003a__x0020_event_titl,
-    };
-    AsyncStorage.setItem('eventInfo', JSON.stringify(eventInfo));
+    // const eventInfo = {
+    //   eventId: event.event_id,
+    //   eventTitle: event.event_id_x003a__x0020_event_titl,
+    // };
+    // AsyncStorage.setItem('eventInfo', JSON.stringify(eventInfo));
     // navigation.navigate(NAVIGATION.HOME, { eventInfo });
   };
 
@@ -138,7 +139,7 @@ const My: React.FC = () => {
         </View>
         <View style={styles.content}>
           <ImageBackground
-            source={require('../../assets/image/Home-Banner.png')}
+            source={require('../../assets/image/Banner2.png')}
             style={{
               width: '100%',
               height: 253,
@@ -156,36 +157,34 @@ const My: React.FC = () => {
                 position: 'absolute',
                 top: 50,
               }}>
-              Group Event App
+              {eventInfo?.eventTitle}
             </Text>
           </ImageBackground>
           {user && token ? (
-            <View style={styles.ListInfo}>
-              {eventList.length > 0 ? (
-                eventList.map((item, idx) => (
-                  <TouchableOpacity
-                    key={idx}
-                    style={styles.eventItem}
-                    onPress={() => navigateToEvent(item.fields)}>
-                    <Image
-                      source={require('../../assets/image/dt1.png')}
-                      style={styles.eventImage}
-                      resizeMode="cover"
-                    />
-                    <View style={styles.eventDetails}>
-                      <Text style={styles.eventTitle}>
-                        {item.fields.event_id_x003a__x0020_event_titl}
-                      </Text>
-                      <Text style={styles.knowMore}>Know More</Text>
-                    </View>
-                  </TouchableOpacity>
-                ))
+            <View style={styles.EventInfoList}>
+              {eventItems.length > 0 ? (
+                  eventItems.map((item, idx) => (
+                    <TouchableOpacity
+                      key={idx}
+                      style={styles.eventItem}
+                      onPress={() => console.log('click')}>
+                      <Image
+                        source={item.img}
+                        style={styles.eventImage}
+                        resizeMode="cover"
+                      />
+                      <View style={styles.eventDetails}>
+                        <Text style={styles.eventTitle}>
+                          {item.title}
+                        </Text>
+                      </View>
+                    </TouchableOpacity>
+                  ))
               ) : (
                 <Text style={styles.noEvents}>No upcoming group events found.</Text>
               )}
             </View>
           ) : (
-            // <SignIn onClose={() => setShowSignInModal(false)} />
             null
           )}
         </View>
@@ -193,14 +192,9 @@ const My: React.FC = () => {
       <Modal visible={loading} transparent={true} animationType="none">
         <View style={styles.loadingOverlay}>
           <ActivityIndicator size="large" color="#d31145" />
-          <Text style={{ marginTop: 10, color: '#fff' }}>加载中...</Text>
+          <Text style={{ marginTop: 10, color: '#fff' }}>...</Text>
         </View>
       </Modal>
-      {showCamera && (
-        <Modal visible={true} animationType="slide">
-          {/* <CameraScreen onClose={() => setShowCamera(false)} /> */}
-        </Modal>
-      )}
     </SafeAreaView>
   );
 };
@@ -228,39 +222,47 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingBottom: 20,
   },
-  ListInfo: {
-    padding: 20,
+  EventInfoList: {
+    paddingHorizontal: 20,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
   },
   eventItem: {
-    flexDirection: 'row',
+    width: '30%',
+    marginBottom: 15,
     backgroundColor: '#fff',
     borderRadius: 8,
-    marginBottom: 10,
     padding: 10,
+    alignItems: 'center',
     shadowColor: '#000',
     shadowOpacity: 0.1,
     shadowRadius: 5,
     elevation: 2,
   },
   eventImage: {
-    width: 80,
-    height: 80,
+    width: 60,
+    height: 60,
     borderRadius: 8,
   },
+  
   eventDetails: {
-    flex: 1,
-    marginLeft: 10,
-    justifyContent: 'center',
+    marginTop: 8,
+    alignItems: 'center',
   },
+  
   eventTitle: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '600',
     color: '#333',
+    textAlign: 'center',
   },
   knowMore: {
-    fontSize: 14,
-    color: '#d31145',
-    marginTop: 5,
+    fontSize: 12,
+    color: '#666E75',
+    marginTop: 6,
+    marginRight: 28,
+    textAlign: "right"
   },
   noEvents: {
     fontSize: 16,
@@ -276,4 +278,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default My;
+export default Home;

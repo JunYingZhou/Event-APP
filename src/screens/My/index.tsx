@@ -1,4 +1,4 @@
-import React, { use } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -8,29 +8,18 @@ import {
   ImageBackground,
   TouchableOpacity,
   Modal,
-  Button,
   Image,
-  Linking,
   Alert,
   ActivityIndicator,
   RefreshControl,
-  TextInput,
-  PermissionsAndroid
 } from 'react-native';
-import { launchCamera } from 'react-native-image-picker';
-import useUserStore from '../../store/useUserStore/index';
-import useTokenStore from '../../store/useTokenStore/index';
-import { getUserInfo, getUserAvatar } from '../../api/user/index';
-import { useState, useEffect } from 'react';
-import QRCode from 'react-native-qrcode-svg';
-import CameraScreen from '../../components/CameraScreen';
-import * as Keychain from 'react-native-keychain';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import useUserStore from '../../store/useUserStore';
+import useTokenStore from '../../store/useTokenStore';
+import { getUserInfo, getUserAvatar } from '../../api/user';
 import { useNavigation } from '@react-navigation/native';
 import { NAVIGATION } from '../../constants/navigation';
 import SignIn from '../../components/SignIn';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-
-
 
 const My: React.FC = () => {
   const { user, setUser, clearUser } = useUserStore();
@@ -47,7 +36,7 @@ const My: React.FC = () => {
   const navigation = useNavigation();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [showSignInModal, setShowSignInModal] = useState(false);
-
+  const [userAvatar, setUserAvatar] = useState<string | null>(null); // State for avatar URL
 
   useEffect(() => {
     if (!user || !token) {
@@ -74,87 +63,117 @@ const My: React.FC = () => {
       );
       setUser(res.data?.result?.user_info);
       setToken(res.data?.result?.token);
+      await AsyncStorage.setItem('token', res.data?.result?.token);
+      await AsyncStorage.setItem('user_identify', data.userEmail);
+      await AsyncStorage.setItem('user_pwd', data.Password);
       setData(res);
       res && setVisible(false);
-      setLoading(false); 
+      setLoading(false);
     } catch (error: any) {
-        console.error('sign in failed', error)
-        Alert.alert("Failed", error.message)
-        setLoading(false); 
+      console.error('sign in failed', error);
+      Alert.alert('Failed', error.message);
+      setLoading(false);
+    }
+  };
+
+  const getNewToken = async () => {
+    try {
+      const userEmail = await AsyncStorage.getItem('user_identify');
+      const password = await AsyncStorage.getItem('user_pwd');
+      if (!userEmail || !password) {
+        throw new Error('Credentials not found');
+      }
+      const res = await getUserInfo(
+        { userEmail, Password: password },
+        'https://prod-21.southeastasia.logic.azure.com/workflows/6d3cfd69182f413ebe203aec44998567/triggers/manual/paths/invoke/checkuser?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=2dxp8CR57GAiQcT4s_x1YeuJQZIi3Rf5c4VscbddkZY',
+      );
+      const newToken = res.data?.result?.token;
+      await AsyncStorage.setItem('token', newToken);
+      setToken(newToken);
+      return newToken;
+    } catch (error: any) {
+      console.error('Failed to refresh token', error);
+      Alert.alert('Error', 'Session expired. Please sign in again.');
+      clearToken();
+      clearUser();
+      setShowSignInModal(true);
+      throw error;
+    }
+  };
+
+  const getUserAvatarF = async () => {
+    try {
+      setLoading(true);
+      console.log('getUserAvatarF', token, user);
+      if (!token || !user || !user.user_img_uuid) {
+        console.warn('Missing token or user_img_uuid');
+        setLoading(false);
+        return;
+      }
+      const res = await getUserAvatar(
+        `https://graph.microsoft.com/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists/6ed0a32b-caf4-48ce-9d0f-825a94f4ae75/items/${user.user_img_uuid}/driveItem/content`,
+        // {
+        //   responseType: 'blob', // Ensure blob response
+        // }
+      );
+      console.log('getUserAvatarF response', res);
+      // Convert blob to base64 for React Native Image component
+      const reader = new FileReader();
+      reader.onload = () => {
+        const base64data = reader.result as string;
+        setUserAvatar(base64data);
+        AsyncStorage.setItem('userPhoto', base64data); // Store for persistence
+      };
+      reader.onerror = () => {
+        throw new Error('Failed to read blob');
+      };
+      reader.readAsDataURL(res); // Read blob as base64
+      setLoading(false);
+    } catch (error: any) {
+      console.error('fetch avatar failed', error);
+      if (error.status === 401 || error.status === 403) {
+        try {
+          await getNewToken();
+          await getUserAvatarF(); // Retry after token refresh
+        } catch (retryError) {
+          console.error('Retry failed', retryError);
+        }
+      } else {
+        Alert.alert('Failed', error.message || 'Unable to fetch avatar');
+      }
+      setLoading(false);
     }
   };
 
   useEffect(() => {
-    getUserInfoF();
+    const initialize = async () => {
+      await getUserInfoF();
+      const storedAvatar = await AsyncStorage.getItem('userPhoto');
+      if (storedAvatar) setUserAvatar(storedAvatar);
+      if (user && token) await getUserAvatarF();
+    };
+    initialize();
   }, []);
-
-  const getUserAvatarF = async () => {
-    try {
-      console.log('getUserAvatarF', token, user);
-      if (token && user) {
-        let res = await getUserAvatar(`https://graph.microsoft.com/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists/6ed0a32b-caf4-48ce-9d0f-825a94f4ae75/items/${user.user_img_uuid}/driveItem/content`)
-        console.log('getUserAvatarF', res);
-      }     
-    } catch (error: any) {
-      console.error('fetch avatar failed', error)
-      Alert.alert("Failed", error.message)
-      setLoading(false); 
-    }
-  }
-
-  // const getUserPhoto1 = async() => {
-  //   let token = await AsyncStorage.getItem('token');
-  //   let userImgId=localStorage.getItem('user_img_uuid');
-  //   if(userImgId){
-  //     axios({
-  //       method:'GET',
-  //       maxBodyLength: Infinity,
-  //       responseType:'blob',
-  //       url:`https://graph.microsoft.com/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists/6ed0a32b-caf4-48ce-9d0f-825a94f4ae75/items/${userImgId}/driveItem/content`,
-  //       headers:{
-  //         'Content-Type': 'application/json', 
-  //         'Authorization':`Bearer ${token}`
-  //       },
-  //     })
-  //     .then(response=>{
-        // let blob=new Blob([response.data],{type:'blob'});
-        // let url=URL.createObjectURL(blob);
-        // setFiles(url);
-        // setLoading(false);
-        // localStorage.setItem('userPhoto',url);
-  //       return response;
-  //     }).catch(error=>{
-  //       console.log(error,'error');
-  //       if(error.status===401||error.status===403){
-  //         getNewToken();
-  //       }
-  //     })
-  //   }else{
-  //     setLoading(false);
-  //   }
-  // }
-
-
 
   const SureToLogout = () => {
     clearUser();
     clearToken();
+    AsyncStorage.removeItem('token');
+    AsyncStorage.removeItem('userPhoto');
+    setUserAvatar(null);
     setShowLogoutModal(false);
-    // navigation.navigate(NAVIGATION.login as never);
   };
-  
+
   const CancelLogout = () => {
     setShowLogoutModal(false);
   };
-  
+
   const onRefresh = async () => {
     setRefreshing(true);
     await getUserInfoF();
-    await getUserAvatarF()
-    console.log('@@@');
+    await getUserAvatarF();
     setRefreshing(false);
   };
-
 
   return (
     <SafeAreaView style={styles.container}>
@@ -188,91 +207,71 @@ const My: React.FC = () => {
               style={{
                 color: 'white',
                 fontSize: 16,
-                fontWeight: 400,
+                fontWeight: '400',
                 textAlign: 'center',
                 paddingLeft: 16,
               }}>
               AIA 2024 LEADERSHIP CONERENCE
             </Text>
           </ImageBackground>
-          {
-            user && token ? 
-              <View style={styles.userInfo}>
+          {user && token ? (
+            <View style={styles.userInfo}>
               <View style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', paddingTop: 16 }}>
-                <Image
-                  source={require('../../assets/image/1.png')}
-                  style={{ width: 80, height: 80, borderRadius: 5 }}
-                  resizeMode="contain"
-                />
+                {userAvatar ? (
+                  <Image
+                    source={{ uri: userAvatar }}
+                    style={{ width: 80, height: 80, borderRadius: 5 }}
+                    resizeMode="cover"
+                  />
+                ) : (
+                  <Image
+                    source={require('../../assets/image/1.png')}
+                    style={{ width: 80, height: 80, borderRadius: 5 }}
+                    resizeMode="contain"
+                  />
+                )}
                 <View style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingLeft: 16 }}>
-                  <Text style={styles.text}>
-                    Full Name: {user?.user_full_name}
-                  </Text>
-                  <Text style={styles.text}>
-                    Name for being Address: {user?.user_name}
-                  </Text>
-                  <Text style={styles.text}>
-                    Group: {user?.user_entity}
-                  </Text>
+                  <Text style={styles.text}>Full Name: {user?.user_full_name}</Text>
+                  <Text style={styles.text}>Name for being Address: {user?.user_name}</Text>
+                  <Text style={styles.text}>Group: {user?.user_entity}</Text>
                 </View>
               </View>
-              <TouchableOpacity style={styles.btn}
-                onPress={() => {setShowLogoutModal(true)}}
-              >
-                <Text style={styles.btnText}>
-                    Logout
-                </Text>
+              <TouchableOpacity style={styles.btn} onPress={() => setShowLogoutModal(true)}>
+                <Text style={styles.btnText}>Logout</Text>
               </TouchableOpacity>
             </View>
-            : <SignIn onClose={() => console.log("111")}/>              
-          }
-
+          ) : (
+            <SignIn onClose={() => setShowSignInModal(false)} />
+          )}
         </View>
       </ScrollView>
       <Modal visible={loading} transparent={true} animationType="none">
         <View style={styles.loadingOverlay}>
           <ActivityIndicator size="large" color="#d31145" />
-          <Text style={{ marginTop: 10, color: '#fff' }}>加载中...</Text>
+          <Text style={{ marginTop: 10, color: '#fff' }}>...</Text>
         </View>
       </Modal>
       <Modal
         visible={showLogoutModal}
         transparent={true}
         animationType="fade"
-        onRequestClose={() => setShowLogoutModal(false)}
-      >
+        onRequestClose={() => setShowLogoutModal(false)}>
         <View style={styles.modalOverlay}>
           <View style={styles.modalBox}>
-            <Text style={{ fontSize: 16, marginBottom: 20, textAlign: "center" }}>Are you sure to log out?</Text>
+            <Text style={{ fontSize: 16, marginBottom: 20, textAlign: 'center' }}>
+              Are you sure to log out?
+            </Text>
             <View style={{ flexDirection: 'column', justifyContent: 'space-around', height: 111 }}>
               <TouchableOpacity onPress={SureToLogout} style={styles.modalOkBtn}>
-                <Text style={{color: "white", fontSize: 18}}>OK</Text>
+                <Text style={{ color: 'white', fontSize: 18 }}>OK</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={CancelLogout} style={styles.modalCloseBtn}>
-                <Text style={{color: "#d31145", fontSize: 18}}>Close</Text>
+                <Text style={{ color: '#d31145', fontSize: 18 }}>Close</Text>
               </TouchableOpacity>
             </View>
           </View>
         </View>
       </Modal>
-      {/* <Modal
-        visible={showSignInModal}
-        transparent={true}
-        animationType="fade"
-        onRequestClose={() => setShowSignInModal(false)}
-      >
-        <View style={styles.modalOverlay}>
-        <View style={styles.modalBox}>
-          <SignIn/>
-        </View>
-        </View>
-      </Modal> */}
-
-      {showCamera && (
-        <Modal visible={true} animationType="slide">
-          <CameraScreen onClose={() => setShowCamera(false)} />
-        </Modal>
-      )}
     </SafeAreaView>
   );
 };
@@ -294,7 +293,7 @@ const styles = StyleSheet.create({
     minHeight: 48,
     color: '#fff',
     backgroundColor: '#d31145',
-    paddingHorizontal: 16, 
+    paddingHorizontal: 16,
   },
   title: {
     fontSize: 24,
@@ -306,9 +305,9 @@ const styles = StyleSheet.create({
     paddingBottom: 20,
   },
   userInfo: {
-    display: "flex",
+    display: 'flex',
     height: 210,
-    padding: 20
+    padding: 20,
   },
   modalContainer: {
     backgroundColor: 'white',
@@ -318,7 +317,7 @@ const styles = StyleSheet.create({
   },
   text: {
     fontSize: 16,
-    fontWeight: 500,
+    fontWeight: '500',
     color: '#000000',
     position: 'relative',
   },
@@ -334,12 +333,12 @@ const styles = StyleSheet.create({
     marginBottom: 15,
     marginTop: 50,
     fontSize: 18,
-    fontWeight: 500,
+    fontWeight: '500',
     padding: 16,
     borderRadius: 8,
   },
   btnText: {
-    fontWeight: 600,
+    fontWeight: '600',
     fontSize: 16,
     color: '#fff',
   },
@@ -350,7 +349,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   modalBox: {
-    width: "80%",
+    width: '80%',
     padding: 20,
     backgroundColor: '#fff',
     borderRadius: 10,
@@ -361,26 +360,26 @@ const styles = StyleSheet.create({
   },
   modalOkBtn: {
     height: 50,
-    width: "100%",
+    width: '100%',
     backgroundColor: '#d31145',
     borderRadius: 5,
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalCloseBtn: {
     height: 50,
-    width: "100%",
+    width: '100%',
     borderRadius: 5,
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   loadingOverlay: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.5)', // 半透明遮罩
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
   },
 });
 

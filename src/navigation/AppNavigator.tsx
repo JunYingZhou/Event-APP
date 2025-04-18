@@ -9,10 +9,13 @@ import { useColorScheme } from 'react-native';
 import Home from '../screens/Home';
 import Ticket from '../screens/Ticket';
 import My from '../screens/My';
+import EventList from '../screens/EventList';
+
 
 // Components
 import TabBarIcon from '../components/TabBarIcon';
 import TicketNavigator from './TicketNavigator';
+import HomeNavigator from './HomeNavigator';
 
 const Tab = createBottomTabNavigator();
 
@@ -41,7 +44,7 @@ const AppNavigator = () => {
   return (
     // <NavigationContainer>
       <Tab.Navigator screenOptions={screenOptions}>
-        <Tab.Screen name="Home" component={Home} />
+        <Tab.Screen name="Home" component={HomeNavigator} />
         <Tab.Screen name="Ticket" component={TicketNavigator} />
         <Tab.Screen name="My" component={My} />
       </Tab.Navigator>

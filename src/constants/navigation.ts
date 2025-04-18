@@ -4,11 +4,11 @@ export const NAVIGATION = {
     ticket: 'Ticket Screen',
     my: 'My Screen',
     agenda: 'Agenda Screen',
-    
+    eventList: 'eventList Screen'
   };
   
   export const TABS = {
-    home: 'Home',
+    eventList: 'Home',
     ticket: 'Ticket',
     my: 'My',
   };

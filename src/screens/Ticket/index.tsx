@@ -312,7 +312,7 @@ const Ticket: React.FC = () => {
       <Modal visible={loading} transparent={true} animationType="none">
         <View style={styles.loadingOverlay}>
           <ActivityIndicator size="large" color="#d31145" />
-          <Text style={{marginTop: 10, color: '#fff'}}>加载中...</Text>
+          <Text style={{marginTop: 10, color: '#fff'}}>...</Text>
         </View>
       </Modal>
       {showCamera && (
