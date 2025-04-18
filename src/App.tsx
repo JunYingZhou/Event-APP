@@ -21,7 +21,7 @@ function App(): React.JSX.Element {
   console.log('mode: ', isDarkMode)
 
   const backgroundStyle = {
-    backgroundColor: isDarkMode ? Colors.darker : Colors.lighter,
+    backgroundColor: isDarkMode ? Colors.lighter : Colors.darker,
     flex: 1,
   };
 

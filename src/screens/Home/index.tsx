@@ -116,6 +116,8 @@ const Home: React.FC = () => {
     // };
     // AsyncStorage.setItem('eventInfo', JSON.stringify(eventInfo));
     // navigation.navigate(NAVIGATION.HOME, { eventInfo });
+    navigation.navigate('Home', { screen: 'Agenda Screen' });
+
   };
 
   return (
@@ -167,7 +169,7 @@ const Home: React.FC = () => {
                     <TouchableOpacity
                       key={idx}
                       style={styles.eventItem}
-                      onPress={() => console.log('click')}>
+                      onPress={() => navigateToEvent(item)}>
                       <Image
                         source={item.img}
                         style={styles.eventImage}

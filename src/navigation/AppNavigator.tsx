@@ -22,7 +22,7 @@ const Tab = createBottomTabNavigator();
 const AppNavigator = () => {
   // const { colors } = useTheme();
 
-  const isDarkMode = useColorScheme() === 'light';
+  const isDarkMode = useColorScheme() === 'dark';
 
   
   const screenOptions = ({

@@ -17,9 +17,9 @@ const TicketNavigator = () => {
       <Stack.Screen name={NAVIGATION.ticket} component={Ticket} 
         options={defaultScreenOptions}
       />
-      <Stack.Screen name={NAVIGATION.agenda} component={Agenda} 
+      {/* <Stack.Screen name={NAVIGATION.agenda} component={Agenda} 
       options={defaultScreenOptions}
-      />
+      /> */}
     </Stack.Navigator>
   );
 }

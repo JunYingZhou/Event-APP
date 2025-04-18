@@ -50,6 +50,7 @@ const My: React.FC = () => {
     try {
       if (token && user) {
         console.log('token', token);
+        await getUserAvatarF()
         return;
       }
       setLoading(true);
@@ -117,12 +118,12 @@ const My: React.FC = () => {
         // }
       );
       console.log('getUserAvatarF response', res);
-      // Convert blob to base64 for React Native Image component
+
       const reader = new FileReader();
       reader.onload = () => {
         const base64data = reader.result as string;
         setUserAvatar(base64data);
-        AsyncStorage.setItem('userPhoto', base64data); // Store for persistence
+        AsyncStorage.setItem('userPhoto', base64data); 
       };
       reader.onerror = () => {
         throw new Error('Failed to read blob');
@@ -134,7 +135,7 @@ const My: React.FC = () => {
       if (error.status === 401 || error.status === 403) {
         try {
           await getNewToken();
-          await getUserAvatarF(); // Retry after token refresh
+          await getUserAvatarF();
         } catch (retryError) {
           console.error('Retry failed', retryError);
         }
@@ -171,7 +172,6 @@ const My: React.FC = () => {
   const onRefresh = async () => {
     setRefreshing(true);
     await getUserInfoF();
-    await getUserAvatarF();
     setRefreshing(false);
   };
 

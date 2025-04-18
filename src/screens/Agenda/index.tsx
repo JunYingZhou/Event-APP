@@ -52,23 +52,25 @@ const Agenda: React.FC = () => {
     let res = await getAllList(
       '/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists',
     );
-    console.log('1', res);
-    let tempData = res.data.value;
+    console.log('1', res.value);
+    let tempData = res.value;
     let Agenda = tempData.filter((item: any) => {
       return item.displayName === 'EventAgandaLC';
     });
+    console.log(Agenda);
     await AsyncStorage.setItem('agendaId', Agenda[0].id);
-
-    setListInfo(res.data.value);
-    getAgendaListF();
+    setListInfo(res.value);
+    console.log('1 complete');
+    await getAgendaListF();
   };
 
   const getAgendaListF = async () => {
     const agendaId = await AsyncStorage.getItem('agendaId');
-    let res = await getAgendaList(
+    let res: any = await getAgendaList(
       `/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists/${agendaId}/items?$select=*&expand=fields`,
     );
-    let agendaList = res.data.value;
+    console.log('@@@', res);
+    let agendaList = res.value;
     let agendaDateList: any = [];
     console.log(agendaDateList);
     for (let i = 0; i < agendaList.length; i++) {
@@ -150,30 +152,60 @@ const Agenda: React.FC = () => {
                 <View key={idx} style={{width: '100%', paddingHorizontal: 16}}>
                   <TouchableOpacity
                     onPress={() => console.log('点击详情', idx)}>
-                    <View style={{marginBottom: 12}}>
-                      <Text
+                    <View style={styles.item}>
+                      <View
                         style={{
-                          fontSize: 18,
-                          fontWeight: 'bold',
-                          color: '#d31145',
+                          width: 50,
+                          height: '100%',
+                          backgroundColor: '#d31145',
+                          borderTopLeftRadius: 8,
+                          borderBottomLeftRadius: 8,
+                          justifyContent: 'center',
+                          alignItems: 'center',
                         }}>
-                        {item.fields.agenda_level1}
-                      </Text>
-                      <Text style={{fontSize: 16, marginTop: 4}}>
-                        {item.fields.agande_level2}
-                      </Text>
-                      <Text style={{fontSize: 14, color: '#888', marginTop: 2}}>
-                        {item.fields.agenda_time_theme}
-                      </Text>
+                        <Text
+                          style={{
+                            fontSize: 18,
+                            fontWeight: 'bold',
+                            color: '#ffffff',
+                            textAlign: 'center',
+                          }}>
+                          {item.fields.agenda_level1}
+                        </Text>
+                      </View>
+                      <View
+                        style={{
+                          marginLeft: 16,
+                          width: '100%',
+                          height: '100%',
+                          paddingVertical: 12,
+                          paddingRight: 28,
+                          paddingLeft: 6,
+                          display: 'flex',
+                          justifyContent: 'center',
+                        }}>
+                        <Text style={{fontSize: 12, marginTop: 4}}>
+                          {item.fields.agande_level2}
+                        </Text>
+                        <Text
+                          style={{
+                            fontSize: 20,
+                            color: '#000000',
+                            marginTop: 12,
+                            fontWeight: 500,
+                          }}>
+                          {item.fields.agenda_time_theme}
+                        </Text>
+                      </View>
                     </View>
                   </TouchableOpacity>
                   {idx !== agendaList.length - 1 && (
                     <View
                       style={{
-                        height: 1,
-                        backgroundColor: '#e0e0e0',
-                        marginVertical: 12,
-                        marginHorizontal: 4,
+                        height: 14,
+                        width: 4,
+                        backgroundColor: '#d31145',
+                        marginLeft: 20,
                       }}
                     />
                   )}
@@ -188,11 +220,6 @@ const Agenda: React.FC = () => {
           <Text style={{marginTop: 10, color: '#fff'}}>...</Text>
         </View>
       </Modal>
-      {showCamera && (
-        <Modal visible={true} animationType="slide">
-          <CameraScreen onClose={() => setShowCamera(false)} />
-        </Modal>
-      )}
     </SafeAreaView>
   );
 };
@@ -236,60 +263,33 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     width: '100%',
-    // paddingHorizontal: 16,
-    marginBottom: 40
-    // marginTop: 16,
+    marginBottom: 40,
   },
-
-  qr: {
-    // backgroundColor: "blue",
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: 200,
-    marginBottom: 30,
-  },
-  modalContainer: {
-    backgroundColor: 'white',
-    padding: 20,
-    borderRadius: 10,
-    margin: 20,
-  },
-  text: {
-    // color: 'red',
-    fontSize: 24,
-    textAlign: 'center',
-    // marginTop: 30
-  },
-  operation: {
-    marginTop: 80,
-    width: '100%',
+  // item: {
+  //   display: 'flex',
+  //   flexDirection: 'row',
+  //   borderRadius: 8,
+  //   height: 120,
+  //   alignItems: 'center',
+  //   shadowColor: '#000',
+  //   shadowOpacity: 0.1,
+  //   shadowRadius: 5,
+  //   elevation: 2,
+  // },  
+  item: {
     display: 'flex',
     flexDirection: 'row',
-    justifyContent: 'space-around',
+    borderRadius: 8,
+    height: 120,
     alignItems: 'center',
     backgroundColor: '#fff',
-    borderRadius: 12,
-    fontWeight: 600,
-    borderBlockColor: '#d31145',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.15,
+    shadowRadius: 6,
+    elevation: 4,
   },
-  btns: {
-    display: 'flex',
-    flexDirection: 'row',
-    width: 140,
-    height: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
-    fontWeight: 600,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: '#333d47',
-  },
-  btnText: {
-    fontWeight: 600,
-    fontSize: 16,
-    color: '#333d47',
-  },
+  
   loadingOverlay: {
     flex: 1,
     justifyContent: 'center',
