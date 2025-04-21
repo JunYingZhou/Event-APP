@@ -106,9 +106,9 @@ const EventList: React.FC = () => {
 
   const onRefresh = async () => {
     setRefreshing(true);
+    setRefreshing(false);
     await getUserInfoF();
     await getMyEventList();
-    setRefreshing(false);
   };
 
   const navigateToEvent = (event: any) => {
@@ -120,6 +120,16 @@ const EventList: React.FC = () => {
     setEventInfo(eventInfo as any)
     navigation.navigate('Home', { screen: 'Home Screen' });
   };
+
+  const getSignInStart = () => {
+    console.log('弹窗点击了')
+    setLoading(true)
+  }
+
+  const getSignInCB = () => {
+    console.log('弹窗点击了')
+    setLoading(false)
+  }
 
   return (
     <SafeAreaView style={styles.container}>
@@ -189,15 +199,15 @@ const EventList: React.FC = () => {
               )}
             </View>
           ) : (
-            // <SignIn onClose={() => setShowSignInModal(false)} />
-            null
+            <SignIn onClose={() => getSignInCB()} onStart = {() => getSignInStart()} />
+            // null
           )}
         </View>
       </ScrollView>
       <Modal visible={loading} transparent={true} animationType="none">
         <View style={styles.loadingOverlay}>
           <ActivityIndicator size="large" color="#d31145" />
-          <Text style={{ marginTop: 10, color: '#fff' }}>...</Text>
+          {/* <Text style={{ marginTop: 10, color: '#fff' }}>...</Text> */}
         </View>
       </Modal>
       {showCamera && (

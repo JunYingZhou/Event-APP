@@ -163,6 +163,7 @@ const My: React.FC = () => {
     AsyncStorage.removeItem('userPhoto');
     setUserAvatar(null);
     setShowLogoutModal(false);
+    navigation.navigate("Home" as never)
   };
 
   const CancelLogout = () => {
@@ -248,7 +249,7 @@ const My: React.FC = () => {
       <Modal visible={loading} transparent={true} animationType="none">
         <View style={styles.loadingOverlay}>
           <ActivityIndicator size="large" color="#d31145" />
-          <Text style={{ marginTop: 10, color: '#fff' }}>...</Text>
+          {/* <Text style={{ marginTop: 10, color: '#fff' }}>...</Text> */}
         </View>
       </Modal>
       <Modal

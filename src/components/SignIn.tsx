@@ -8,7 +8,7 @@ import { useNavigation } from '@react-navigation/native';
 import { NAVIGATION } from '../constants/navigation';
 
 
-const SignIn = ({onClose}: {onClose: () => void} ) => {
+const SignIn = ({onClose, onStart}: {onClose: () => void, onStart: () => void} ) => {
     const {user, setUser, clearUser} = useUserStore();
     const {token, setToken, clearToken} = useTokenStore();
     const [visible, setVisible] = useState<boolean>(true)
@@ -19,11 +19,13 @@ const SignIn = ({onClose}: {onClose: () => void} ) => {
 
     const sureToSignIn = async() => {
         try {
+            onStart()
             console.log({"user_identify": userEmail, "user_pwd": code})
             let res = await UserSignIn({"user_identify": userEmail, "user_pwd": code}, "https://prod-21.southeastasia.logic.azure.com/workflows/6d3cfd69182f413ebe203aec44998567/triggers/manual/paths/invoke/checkuser?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=2dxp8CR57GAiQcT4s_x1YeuJQZIi3Rf5c4VscbddkZY")
             console.log('user login', res.result?.user_info)
             setUser(res.result?.user_info);
             setToken(res.result?.token);
+            onClose()
             navigation.navigate("Home" as never)
             setVisible(false)   
         } catch (error: any) {
@@ -33,7 +35,10 @@ const SignIn = ({onClose}: {onClose: () => void} ) => {
     }
 
     const cancelSignIn = () => {
+      // onClose()
     }
+
+    
   return (
     <Modal visible={visible} transparent={true} animationType="slide">
         {/* {onClose && (
