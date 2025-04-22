@@ -30,6 +30,7 @@ const SignIn = ({onClose, onStart}: {onClose: () => void, onStart: () => void} )
             setVisible(false)   
         } catch (error: any) {
             console.error('sign in failed', error)
+            onClose()
             Alert.alert("Failed", error.message)
         }
     }

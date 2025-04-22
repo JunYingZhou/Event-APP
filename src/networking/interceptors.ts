@@ -11,21 +11,27 @@ export const resInterceptor = {
     onReject: (error: AxiosError) => {
       console.error('Response rejected:', error);
       const errorResponse = {
-        message: 'Unknown error occurred',
+        message: error.message,
         status: error.response?.status,
         data: error,
       };
-  
-      if (error.code === 'ECONNABORTED') {
-        errorResponse.message = 'Request timed out';
-      } else if (error.response) {
-        errorResponse.message = `Server error: ${error.response.status}`;
-      } else if (error.request) {
-        errorResponse.message = 'Network error: No response received';
-      } else if (errorResponse.status === 401){
+      console.log('失败', error, errorResponse)
+      // if (error.code === 'ECONNABORTED') {
+      //   errorResponse.message = 'Request timed out';
+      // } else if (error.response) {
+      //   errorResponse.message = `Server error: ${error.response.status}`;
+      // } else if (error.request) {
+      //   errorResponse.message = 'Network error: No response received';
+      // } else if (errorResponse.status === 401){
+      //   console.log('need to redirect')
+      //   AsyncStorage.removeItem('token')
+      // }else {
+      //   errorResponse.message = error.message;
+      // }
+
+      if(errorResponse.status === 401) {
+        console.log('need to redirect')
         AsyncStorage.removeItem('token')
-      }else {
-        errorResponse.message = error.message;
       }
   
       return Promise.reject(errorResponse);

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, use } from 'react';
 import {
   View,
   Text,
@@ -104,6 +104,9 @@ const My: React.FC = () => {
 
   const getUserAvatarF = async () => {
     try {
+      if(userAvatar || AsyncStorage.getItem("userPhoto") !== null){
+        return
+      }
       setLoading(true);
       console.log('getUserAvatarF', token, user);
       if (!token || !user || !user.user_img_uuid) {
@@ -242,7 +245,7 @@ const My: React.FC = () => {
               </TouchableOpacity>
             </View>
           ) : (
-            <SignIn onClose={() => setShowSignInModal(false)} />
+            <SignIn onClose={() => setShowSignInModal(false)} onStart={() => setShowSignInModal(true)} />
           )}
         </View>
       </ScrollView>

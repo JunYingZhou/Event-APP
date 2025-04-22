@@ -200,7 +200,6 @@ const EventList: React.FC = () => {
             </View>
           ) : (
             <SignIn onClose={() => getSignInCB()} onStart = {() => getSignInStart()} />
-            // null
           )}
         </View>
       </ScrollView>
