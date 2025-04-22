@@ -6,7 +6,8 @@ export const NAVIGATION = {
     agenda: 'Agenda Screen',
     eventList: 'eventList Screen',
     agendaListItem: 'agendaListItem Screen',
-    agendaDetail: 'agendaDetail Screen'
+    agendaDetail: 'agendaDetail Screen',
+    EventMessage: 'Event Message Screen'
 
   };
   
