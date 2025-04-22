@@ -280,7 +280,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     height: 150,
     borderColor: "#F5F5F6",
-    backgroundColor: "green",
+    // backgroundColor: "green",
     overflow: 'hidden',
   },
   LeftTopPop: {
