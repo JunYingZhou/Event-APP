@@ -104,9 +104,9 @@ const My: React.FC = () => {
 
   const getUserAvatarF = async () => {
     try {
-      if(userAvatar || AsyncStorage.getItem("userPhoto") !== null){
-        return
-      }
+      // if(userAvatar || AsyncStorage.getItem("userPhoto") !== null){
+      //   return
+      // }
       setLoading(true);
       console.log('getUserAvatarF', token, user);
       if (!token || !user || !user.user_img_uuid) {
@@ -229,7 +229,7 @@ const My: React.FC = () => {
                   />
                 ) : (
                   <Image
-                    source={require('../../assets/image/1.png')}
+                    source={require('../../assets/image/MyGrey.png')}
                     style={{ width: 80, height: 80, borderRadius: 5 }}
                     resizeMode="contain"
                   />
