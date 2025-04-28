@@ -61,8 +61,8 @@ const Ticket: React.FC = () => {
         'https://prod-21.southeastasia.logic.azure.com/workflows/6d3cfd69182f413ebe203aec44998567/triggers/manual/paths/invoke/checkuser?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=2dxp8CR57GAiQcT4s_x1YeuJQZIi3Rf5c4VscbddkZY',
       );
       console.log("now",res)
-      setUser(res.data?.result?.user_info);
-      setToken(res.data?.result?.token);
+      await setUser(res.data?.result?.user_info);
+      await setToken(res.data?.result?.token || '');
       setData(res);
       res && setVisible(false);
       console.log('res token', res.data?.result?.token, token, user);
@@ -170,7 +170,7 @@ const Ticket: React.FC = () => {
 
   const onRefresh = async () => {
     setRefreshing(true);
-    getUserInfoF();
+    // getUserInfoF();
     console.log('@@@');
     setRefreshing(false);
   };
@@ -202,8 +202,8 @@ const Ticket: React.FC = () => {
         {/* 页面标题 */}
         <View style={styles.header}>
           <Image
-            source={require('../../assets/image/AIALogo.png')}
-            style={{width: 26}}
+            source={require('../../assets/image/app-white.png')}
+            style={{width: 26, height: 26}}
             resizeMode="contain"
           />
         </View>
@@ -238,6 +238,7 @@ const Ticket: React.FC = () => {
               backgroundColor="white"
             />
           </View>
+          {/* <Text>{user ? user : '没有'}</Text> */}
           <Text style={styles.text}>{user?.user_full_name}</Text>
           <Text style={styles.text}>Group {user?.user_entity}</Text>
           <View style={styles.operation}>

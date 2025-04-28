@@ -13,8 +13,10 @@ const useTokenStore = create<State>((set) => ({
   setToken: async (token: string) => {
     set({ token });
     try {
+      console.log('Saving token to AsyncStorage:', token);
       await AsyncStorage.setItem('token', token);
       networkService.setAccessToken(token);
+      console.log('Token saved to AsyncStorage', useTokenStore.getState().token);
     } catch (error) {
       console.error('Failed to save token to AsyncStorage:', error);
     }
@@ -23,8 +25,10 @@ const useTokenStore = create<State>((set) => ({
   clearToken: async () => {
     set({ token: '' });
     try {
+      console.log('Removing token from AsyncStorage');
       await AsyncStorage.removeItem('token');
       networkService.clearAccessToken();
+      console.log('Token removed from AsyncStorage', await AsyncStorage.getItem('token'));
     } catch (error) {
       console.error('Failed to remove token from AsyncStorage:', error);
     }

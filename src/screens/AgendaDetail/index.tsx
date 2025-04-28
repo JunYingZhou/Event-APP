@@ -16,12 +16,10 @@ import {
   RefreshControl,
   TextInput,
 } from 'react-native';
-import {launchCamera} from 'react-native-image-picker';
 import useUserStore from '../../store/useUserStore/index';
 import useTokenStore from '../../store/useTokenStore/index';
 import {getAgendaListItem} from '../../api/agenda/index';
 import {useState, useEffect, useLayoutEffect} from 'react';
-import QRCode from 'react-native-qrcode-svg';
 import CameraScreen from '../../components/CameraScreen';
 import * as Keychain from 'react-native-keychain';
 import {networkService} from '@/networking';
@@ -151,8 +149,8 @@ const AgendaDetail: React.FC<{route: any}> = ({route}) => {
         {/* 页面标题 */}
         <View style={styles.header}>
           <Image
-            source={require('../../assets/image/AIALogo.png')}
-            style={{width: 26}}
+            source={require('../../assets/image/app-white.png')}
+            style={{width: 26, height: 26}}
             resizeMode="contain"
           />
         </View>

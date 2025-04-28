@@ -62,9 +62,9 @@ const My: React.FC = () => {
         data,
         'https://prod-21.southeastasia.logic.azure.com/workflows/6d3cfd69182f413ebe203aec44998567/triggers/manual/paths/invoke/checkuser?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=2dxp8CR57GAiQcT4s_x1YeuJQZIi3Rf5c4VscbddkZY',
       );
-      setUser(res.data?.result?.user_info);
-      setToken(res.data?.result?.token);
-      await AsyncStorage.setItem('token', res.data?.result?.token);
+      await setUser(res.data?.result?.user_info);
+      await setToken(res.data?.result?.token);
+      await AsyncStorage.setItem('token', res.data?.result?.token || ''); // Store token
       await AsyncStorage.setItem('user_identify', data.userEmail);
       await AsyncStorage.setItem('user_pwd', data.Password);
       setData(res);
@@ -90,7 +90,7 @@ const My: React.FC = () => {
       );
       const newToken = res.data?.result?.token;
       await AsyncStorage.setItem('token', newToken);
-      setToken(newToken);
+      await setToken(newToken);
       return newToken;
     } catch (error: any) {
       console.error('Failed to refresh token', error);
@@ -151,6 +151,8 @@ const My: React.FC = () => {
 
   useEffect(() => {
     const initialize = async () => {
+      const storedToken = await AsyncStorage.getItem('token');
+      console.log('storedToken', storedToken);
       await getUserInfoF();
       const storedAvatar = await AsyncStorage.getItem('userPhoto');
       if (storedAvatar) setUserAvatar(storedAvatar);
@@ -166,7 +168,10 @@ const My: React.FC = () => {
     AsyncStorage.removeItem('userPhoto');
     setUserAvatar(null);
     setShowLogoutModal(false);
+    // setTimeout(() => {
+    //   console.log('logout success', token)
     navigation.navigate("Home" as never)
+    // }, 1000)
   };
 
   const CancelLogout = () => {
@@ -193,8 +198,8 @@ const My: React.FC = () => {
         }>
         <View style={styles.header}>
           <Image
-            source={require('../../assets/image/AIALogo.png')}
-            style={{ width: 26 }}
+            source={require('../../assets/image/app-white.png')}
+            style={{ width: 26, height: 26 }}
             resizeMode="contain"
           />
         </View>
@@ -245,7 +250,8 @@ const My: React.FC = () => {
               </TouchableOpacity>
             </View>
           ) : (
-            <SignIn onClose={() => setShowSignInModal(false)} onStart={() => setShowSignInModal(true)} />
+            // <SignIn onClose={() => setShowSignInModal(false)} onStart={() => setShowSignInModal(true)} />
+            null
           )}
         </View>
       </ScrollView>

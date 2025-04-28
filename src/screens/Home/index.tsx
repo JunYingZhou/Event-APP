@@ -43,7 +43,7 @@ const Home: React.FC = () => {
     {id: 4, img: require('../../assets/image/photo.png'), title: 'Event Photo Gallery', navigation: 'Event Photo Gallery Screen'},
     {id: 5, img: require('../../assets/image/hotel.png'), title: 'Hotel', navigation: 'Hotel Screen'},
     {id: 6, img: require('../../assets/image/relatedContent.png'), title: 'Event Related', navigation: 'Event Message Screen'},
-
+    
   ]
 
 
@@ -62,8 +62,8 @@ const Home: React.FC = () => {
         data,
         'https://prod-21.southeastasia.logic.azure.com/workflows/6d3cfd69182f413ebe203aec44998567/triggers/manual/paths/invoke/checkuser?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=2dxp8CR57GAiQcT4s_x1YeuJQZIi3Rf5c4VscbddkZY',
       );
-      setUser(res.data?.result?.user_info);
-      setToken(res.data?.result?.token);
+      await setUser(res.data?.result?.user_info);
+      await setToken(res.data?.result?.token || '');
       await AsyncStorage.setItem('token', res.data?.result?.token); // Store token
       // setData(res);
       res && setVisible(false);
@@ -135,8 +135,8 @@ const Home: React.FC = () => {
         }>
         <View style={styles.header}>
           <Image
-            source={require('../../assets/image/AIALogo.png')}
-            style={{ width: 26 }}
+            source={require('../../assets/image/app-white.png')}
+            style={{ width: 26, height: 26 }}
             resizeMode="contain"
           />
         </View>
@@ -244,8 +244,8 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   eventImage: {
-    width: 60,
-    height: 60,
+    width: 32,
+    height: 32,
     borderRadius: 8,
   },
   
@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
   },
   
   eventTitle: {
-    fontSize: 14,
+    // fontSize: 18,
     fontWeight: '600',
     color: '#333',
     textAlign: 'center',

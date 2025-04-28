@@ -17,8 +17,8 @@ const EventMessage: React.FC = () => {
       <View style={styles.container}>
         <View style={styles.header}>
           <Image
-            source={require('../../assets/image/AIALogo.png')}
-            style={{width: 26}}
+            source={require('../../assets/image/app-white.png')}
+            style={{width: 26, height: 26}}
             resizeMode="contain"
           />
         </View>

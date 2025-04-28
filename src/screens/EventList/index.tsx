@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, use } from 'react';
 import {
   View,
   Text,
@@ -13,6 +13,7 @@ import {
   ActivityIndicator,
   RefreshControl,
 } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import useUserStore from '../../store/useUserStore';
 import useTokenStore from '../../store/useTokenStore';
@@ -27,28 +28,45 @@ const EventList: React.FC = () => {
   const { user, setUser, clearUser } = useUserStore();
   const { token, setToken, clearToken } = useTokenStore();
   const { eventInfo, setEventInfo, clearEventInfo } = useEventStore();
+  const [signInKey, setSignInKey] = useState(Date.now());
 
-  const [isVisible, setVisible] = useState<boolean>(false);
-  const [data, setData] = useState<any>('');
-  const [userId, setUserId] = useState<string>('');
-  const [userInfo, setUserInfo] = useState<object>({});
   // const [eventInfo, setEventInfo] = useState<any>(null);
-  const [index, setIndex] = useState<number>(1);
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [showCamera, setShowCamera] = useState(false);
   const navigation = useNavigation();
-  const [showLogoutModal, setShowLogoutModal] = useState(false);
-  const [showSignInModal, setShowSignInModal] = useState(false);
   const [eventList, setEventList] = useState<any[]>([]);
+  // const [isShowSignModal , setIsShowSignModal] = useState(false)
 
-  useEffect(() => {
-    if (!user || !token) {
-      setShowSignInModal(true);
-    } else {
-      setShowSignInModal(false);
-    }
-  }, [user]);
+  // useFocusEffect(() => {
+  //   console.log('enter event list page1', token, 'storage --->', AsyncStorage.getItem('token'));
+  //   if (token === '') {
+  //     console.log('show sign in modal')
+  //     setSignInKey(Date.now());
+  //     setIsShowSignModal(true) 
+  //   }else {
+  //     setIsShowSignModal(false)
+  //   }
+  // })
+  
+  useFocusEffect(
+     useCallback(() => {
+      console.log('进入Tab页面', token, 'storage --->' ,AsyncStorage.getItem('token'));
+      if(token === ''){
+        setSignInKey(Date.now());
+      }
+      // if (token === '') {
+      //   console.log('show sign in modal')
+      //   setSignInKey(Date.now());
+      //   setIsShowSignModal(true)
+      // } else {
+      //   setIsShowSignModal(false)
+      // }
+      return () => {
+        console.log('leave page , clear something');
+      };
+    }, []));
+
 
   const getUserInfoF = async () => {
     try {
@@ -65,11 +83,9 @@ const EventList: React.FC = () => {
         data,
         'https://prod-21.southeastasia.logic.azure.com/workflows/6d3cfd69182f413ebe203aec44998567/triggers/manual/paths/invoke/checkuser?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=2dxp8CR57GAiQcT4s_x1YeuJQZIi3Rf5c4VscbddkZY',
       );
-      setUser(res.data?.result?.user_info);
-      setToken(res.data?.result?.token);
+      await setUser(res.data?.result?.user_info);
+      await setToken(res.data?.result?.token || '');
       await AsyncStorage.setItem('token', res.data?.result?.token); // Store token
-      setData(res);
-      res && setVisible(false);
       setLoading(false);
     } catch (error: any) {
       console.error('sign in failed', error);
@@ -99,7 +115,7 @@ const EventList: React.FC = () => {
   };
 
   useEffect(() => {
-    if (user && token) {
+    if (user && token && token != '') {
       getMyEventList();
     }
   }, [user, token]);
@@ -107,7 +123,7 @@ const EventList: React.FC = () => {
   const onRefresh = async () => {
     setRefreshing(true);
     setRefreshing(false);
-    await getUserInfoF();
+    // await getUserInfoF();
     await getMyEventList();
   };
 
@@ -145,8 +161,8 @@ const EventList: React.FC = () => {
         }>
         <View style={styles.header}>
           <Image
-            source={require('../../assets/image/AIALogo.png')}
-            style={{ width: 26 }}
+            source={require('../../assets/image/app-white.png')}
+            style={{ width: 26, height: 26 }}
             resizeMode="contain"
           />
         </View>
@@ -173,7 +189,8 @@ const EventList: React.FC = () => {
               Group Event App
             </Text>
           </ImageBackground>
-          {user && token ? (
+          {user && token ? 
+          (
             <View style={styles.ListInfo}>
               {eventList.length > 0 ? (
                 eventList.map((item, idx) => (
@@ -195,11 +212,16 @@ const EventList: React.FC = () => {
                   </TouchableOpacity>
                 ))
               ) : (
-                <Text style={styles.noEvents}>No upcoming group events found.</Text>
+                <Text style={styles.noEvents}>No upcoming group events found. {token}</Text>
               )}
             </View>
           ) : (
-            <SignIn onClose={() => getSignInCB()} onStart = {() => getSignInStart()} />
+            // <SignIn onClose={() => getSignInCB()} onStart = {() => getSignInStart()} />
+            <SignIn
+              key={signInKey} // 使用动态 key 强制重新加载
+              onClose={() => getSignInCB()}
+              onStart={() => getSignInStart()}
+            />
           )}
         </View>
       </ScrollView>
@@ -268,7 +290,7 @@ const styles = StyleSheet.create({
   eventTitle: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#333',
+    color: '#d31145',
   },
   knowMore: {
     fontSize: 12,
