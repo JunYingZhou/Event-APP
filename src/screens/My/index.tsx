@@ -161,9 +161,9 @@ const My: React.FC = () => {
     initialize();
   }, []);
 
-  const SureToLogout = () => {
-    clearUser();
-    clearToken();
+  const SureToLogout = async() => {
+    await clearUser();
+    await clearToken();
     AsyncStorage.removeItem('token');
     AsyncStorage.removeItem('userPhoto');
     setUserAvatar(null);

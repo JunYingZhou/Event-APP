@@ -36,32 +36,14 @@ const EventList: React.FC = () => {
   const [showCamera, setShowCamera] = useState(false);
   const navigation = useNavigation();
   const [eventList, setEventList] = useState<any[]>([]);
-  // const [isShowSignModal , setIsShowSignModal] = useState(false)
-
-  // useFocusEffect(() => {
-  //   console.log('enter event list page1', token, 'storage --->', AsyncStorage.getItem('token'));
-  //   if (token === '') {
-  //     console.log('show sign in modal')
-  //     setSignInKey(Date.now());
-  //     setIsShowSignModal(true) 
-  //   }else {
-  //     setIsShowSignModal(false)
-  //   }
-  // })
   
   useFocusEffect(
      useCallback(() => {
       console.log('进入Tab页面', token, 'storage --->' ,AsyncStorage.getItem('token'));
       if(token === ''){
+        console.log('token is empty');
         setSignInKey(Date.now());
       }
-      // if (token === '') {
-      //   console.log('show sign in modal')
-      //   setSignInKey(Date.now());
-      //   setIsShowSignModal(true)
-      // } else {
-      //   setIsShowSignModal(false)
-      // }
       return () => {
         console.log('leave page , clear something');
       };
@@ -189,7 +171,7 @@ const EventList: React.FC = () => {
               Group Event App
             </Text>
           </ImageBackground>
-          {user && token ? 
+          {token ? 
           (
             <View style={styles.ListInfo}>
               {eventList.length > 0 ? (
@@ -212,7 +194,7 @@ const EventList: React.FC = () => {
                   </TouchableOpacity>
                 ))
               ) : (
-                <Text style={styles.noEvents}>No upcoming group events found. {token}</Text>
+                <Text style={styles.noEvents}>No upcoming group events found.</Text>
               )}
             </View>
           ) : (
