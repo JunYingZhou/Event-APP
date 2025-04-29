@@ -20,3 +20,11 @@ export function getEventPicture(url: string) {
     url: url,
   });
 }
+
+
+export function getThumbnails(url: string) {
+  return networkService.request<any>({
+    method: 'GET',
+    url: url,
+  });
+}
