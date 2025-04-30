@@ -198,9 +198,13 @@ const getThumbnailsF = (id: any) => {
   }, [BuOption, BuValue])
 
   useEffect(()=>{
+    console.log(PictureList,'PictureList');
     if(PictureList.length>0){
       console.log('进入获取图片详情', PictureList);
       getImageDetail();
+    }else {
+      setMediumList([]);
+      setThumbnail([]);
     }
   },[PictureList])
 
@@ -211,23 +215,31 @@ const getThumbnailsF = (id: any) => {
   };
 
   const SearchByYear = (arr: any, extend: any) => {
+    console.log(arr, 'SearchByYear');
     setYearValue(arr[0]);
     let filterList = [];
     if (BuValue) {
       filterList = AllData.filter((item: any) => { return item.fields.BUCategory === BuValue && item.fields.Year === arr[0] });
       setPictureList(filterList);
+      console.log(filterList, 'SearchByYear BuValue filterList');
+      console.log('SearchByYear filterList is modify?', filterList);
     } else {
       filterList = AllData.filter((item: any) => { return item.fields.Year === arr[0] });
       setPictureList(filterList);
+      console.log(filterList, 'SearchByYear  filterList');
+      console.log('SearchByYear filterList is modify?', filterList);
+
     }
 
   }
-  // 切换BU
-  const  searchByBU = (arr: any, extend: any) => {
+  const searchByBU = (arr: any, extend: any) => {
+    console.log(arr, 'searchByBU');
     setBuValue(arr[0]);
     if (arr.length > 0) {
       let filterList = AllData.filter((item: any) => { return item.fields.BUCategory === arr[0] && item.fields.Year === YearValue });
+      console.log(filterList, 'searchByBU filterList');
       setPictureList(filterList);
+      console.log('searchByBU filterList is modify?', filterList);
     }
   }
 
@@ -288,6 +300,19 @@ const getThumbnailsF = (id: any) => {
                 options={YearOption}
                 defaultValue={[new Date().getFullYear()]}
                 // onChange={(arr, extend) => console.log(arr, extend.items)}
+                // 修改颜色
+                // style={{ backgroundColor: '#d31145' }}
+                // style={{ backgroundColor: '#f0f0f0' }} // 整体背景色
+                // itemStyle={{
+                //   color: '#007aff', // 文本颜色
+                //   backgroundColor: '#d31145', // 每项的背景色
+                //   borderRadius: 4,
+                //   padding: 10,
+                // }}
+                // activeItemStyle={{
+                //   color: 'green', // 选中项的文本颜色
+                //   backgroundColor: 'yellow', // 选中项的背景色
+                // }}
                 onChange={(arr, extend) => SearchByYear(arr,extend)}
               />
               {/* <Button type="primary">Default Button</Button> */}

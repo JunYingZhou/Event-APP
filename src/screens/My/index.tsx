@@ -35,6 +35,7 @@ const My: React.FC = () => {
   const [showCamera, setShowCamera] = useState(false);
   const navigation = useNavigation();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [showSignInModal, setShowSignInModal] = useState(false);
   const [userAvatar, setUserAvatar] = useState<string | null>(null); // State for avatar URL
 
@@ -168,6 +169,7 @@ const My: React.FC = () => {
     AsyncStorage.removeItem('userPhoto');
     setUserAvatar(null);
     setShowLogoutModal(false);
+    setShowDeleteModal(false);
     // setTimeout(() => {
     //   console.log('logout success', token)
     navigation.navigate("Home" as never)
@@ -248,6 +250,10 @@ const My: React.FC = () => {
               <TouchableOpacity style={styles.btn} onPress={() => setShowLogoutModal(true)}>
                 <Text style={styles.btnText}>Logout</Text>
               </TouchableOpacity>
+
+              <TouchableOpacity style={styles.deleteBtn} onPress={() => setShowDeleteModal(true)}>
+                <Text style={styles.delBtnText}>Delete account</Text>
+              </TouchableOpacity>
             </View>
           ) : (
             // <SignIn onClose={() => setShowSignInModal(false)} onStart={() => setShowSignInModal(true)} />
@@ -276,6 +282,27 @@ const My: React.FC = () => {
                 <Text style={{ color: 'white', fontSize: 18 }}>OK</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={CancelLogout} style={styles.modalCloseBtn}>
+                <Text style={{ color: '#d31145', fontSize: 18 }}>Close</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
+      <Modal
+        visible={showDeleteModal}
+        transparent={true}
+        animationType="fade"
+        onRequestClose={() => setShowDeleteModal(false)}>
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalBox}>
+            <Text style={{ fontSize: 16, marginBottom: 20, textAlign: 'center' }}>
+              Are you sure to delete account?
+            </Text>
+            <View style={{ flexDirection: 'column', justifyContent: 'space-around', height: 111 }}>
+              <TouchableOpacity onPress={SureToLogout} style={styles.modalOkBtn}>
+                <Text style={{ color: 'white', fontSize: 18 }}>OK</Text>
+              </TouchableOpacity>
+              <TouchableOpacity onPress={() => setShowDeleteModal(false)} style={styles.modalCloseBtn}>
                 <Text style={{ color: '#d31145', fontSize: 18 }}>Close</Text>
               </TouchableOpacity>
             </View>
@@ -340,12 +367,25 @@ const styles = StyleSheet.create({
     color: 'white',
     height: 54,
     width: '100%',
-    marginBottom: 15,
+    marginBottom: 50,
     marginTop: 50,
     fontSize: 18,
     fontWeight: '500',
     padding: 16,
     borderRadius: 8,
+  },
+  deleteBtn: {
+    width: '100%',
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'flex-end', 
+  },
+  delBtnText: {
+    fontSize: 13,
+    // fontWeight: '500',
+    color: '#333d47',
+    textDecorationLine: 'underline',
+    position:'relative',
   },
   btnText: {
     fontWeight: '600',
