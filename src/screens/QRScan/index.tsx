@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import { Camera, useCameraDevice, useCodeScanner } from 'react-native-vision-camera';
+import { useNavigation } from '@react-navigation/native';
 
 const { width } = Dimensions.get('window');
 const SCAN_SIZE = width * 0.7;
@@ -20,6 +21,8 @@ const SCAN_SIZE = width * 0.7;
 export const QRScan: React.FC = () => {
   const device = useCameraDevice('back');
   const isFocused = useIsFocused();
+  const navigation = useNavigation();
+
 
   const [hasPermission, setHasPermission] = useState<boolean | null>(null);
   const [scanned, setScanned] = useState(false);
@@ -60,6 +63,7 @@ export const QRScan: React.FC = () => {
       setScanned(true);
       const code = codes[0]?.value;
       console.log(`✅ 扫描成功: ${code}`);
+      navigation.goBack();
       Alert.alert('扫码成功', code || '未识别到内容', [
         { text: '继续扫码', onPress: () => setScanned(false) },
       ]);
