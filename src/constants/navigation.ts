@@ -9,7 +9,7 @@ export const NAVIGATION = {
     agendaDetail: 'agendaDetail Screen',
     EventMessage: 'Event Message Screen',
     EventPhotoGallery: 'Event Photo Gallery Screen',
-
+    QRScan: 'QRScan Screen',
   };
   
   export const TABS = {

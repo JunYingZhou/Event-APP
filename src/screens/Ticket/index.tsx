@@ -27,7 +27,7 @@ import CameraScreen from '../../components/CameraScreen';
 import * as Keychain from 'react-native-keychain';
 import { useNavigation } from '@react-navigation/native';
 import { NAVIGATION } from '../../constants/navigation';
-
+import { QRScan } from '../../components/QRScan';
 
 
 const Ticket: React.FC = () => {
@@ -139,7 +139,8 @@ const Ticket: React.FC = () => {
       );
       if (granted === PermissionsAndroid.RESULTS.GRANTED) {
         console.log("Camera permission given");
-        openCamera();
+        // openCamera();
+        navigation.navigate('Ticket', { screen: 'QRScan Screen' });
       } else {
         console.log("Camera permission denied");
       }
@@ -166,6 +167,12 @@ const Ticket: React.FC = () => {
     });
   };
 
+
+  const goScan = () => {
+    console.log('goScan');
+    // navigation.navigate('Ticket', { screen: 'QRScan' });
+    setShowCamera(true);
+  }
   
 
   const onRefresh = async () => {
@@ -263,6 +270,7 @@ const Ticket: React.FC = () => {
               style={styles.btns}
               onPress={() => {
                 requestCameraPermission();
+                // goScan();
               }}>
               <Image
                 source={
@@ -318,7 +326,7 @@ const Ticket: React.FC = () => {
       </Modal>
       {showCamera && (
         <Modal visible={true} animationType="slide">
-          <CameraScreen onClose={() => setShowCamera(false)} />
+          <QRScan />
         </Modal>
       )}
     </SafeAreaView>
