@@ -37,7 +37,7 @@ const Home: React.FC = () => {
   // const [eventItem, setEventItem] = useState<any[]>([]);
 
   const eventItems = [
-    {id: 1, img: require('../../assets/image/profile.png'), title: 'My Profile', navigation: 'My Profile Screen'},
+    {id: 1, img: require('../../assets/image/profile.png'), title: 'My Profile', navigation: 'My'},
     {id: 2, img: require('../../assets/image/message.png'), title: 'Speakers', navigation: 'Speakers Screen'},
     {id: 3, img: require('../../assets/image/agenda.png'), title: 'Agenda', navigation: 'Agenda Screen'},
     {id: 4, img: require('../../assets/image/photo.png'), title: 'Event Photo Gallery', navigation: 'Event Photo Gallery Screen'},
@@ -117,7 +117,11 @@ const Home: React.FC = () => {
     // AsyncStorage.setItem('eventInfo', JSON.stringify(eventInfo));
     // navigation.navigate(NAVIGATION.HOME, { eventInfo });
     console.log('click item', event)
-    navigation.navigate('Home', { screen: event.navigation });
+    if(event.title === 'My Profile'){
+      navigation.navigate('My');
+    }else {
+      navigation.navigate('Home', { screen: event.navigation });
+    }
 
   };
 
