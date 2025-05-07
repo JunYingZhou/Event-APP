@@ -57,33 +57,6 @@ const Hotel: React.FC = () => {
     };
   }, [navigation]);
 
-  // 监听 Android 物理返回键
-  useEffect(() => {
-    const backAction = () => {
-      if (navigation.canGoBack()) {
-        console.log('返回键按下，导航到上一个页面');
-        navigation.goBack();
-        return true; // 阻止默认行为（退出应用）
-      }
-
-      // 如果没有上一个页面，显示退出确认对话框
-      Alert.alert('提示', '确定要退出应用吗？', [
-        { text: '取消', style: 'cancel' },
-        { text: '确定', onPress: () => BackHandler.exitApp() },
-      ]);
-      return true; // 阻止默认行为
-    };
-
-    const backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      backAction,
-    );
-
-    return () => {
-      console.log('移除 BackHandler 监听');
-      backHandler.remove();
-    };
-  }, [navigation]);
 
   // 检查 MapView 是否可用
   if (!MapView) {
@@ -104,7 +77,7 @@ const Hotel: React.FC = () => {
     return (
       <View style={styles.container}>
         <Text style={styles.fallbackText}>
-          地图组件加载失败：Marker 未定义，请检查 react-native-amap3d 版本
+          Load Failed, please check react-native-amap3d version or import method
         </Text>
       </View>
     );
