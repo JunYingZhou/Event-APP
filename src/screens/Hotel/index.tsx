@@ -31,31 +31,31 @@ const Hotel: React.FC = () => {
   const mapViewRef = useRef<any>(null); // 用于引用 MapView 实例
 
   // 初始化高德地图 SDK 和调试日志
-  useEffect(() => {
-    // 初始化 AMapSdk
-    AMapSdk.init(
-      Platform.select({
-        android: '5b76d1ddf6de5a5d652e4928c7fc86ab',
-        ios: '5b76d1ddf6de5a5d652e4928c7fc86ab',
-      }),
-    );
-    console.log('AMapSdk 初始化完成', mapViewRef);
+  // useEffect(() => {
+  //   // 初始化 AMapSdk
+  //   AMapSdk.init(
+  //     Platform.select({
+  //       android: '5b76d1ddf6de5a5d652e4928c7fc86ab',
+  //       ios: '5b76d1ddf6de5a5d652e4928c7fc86ab',
+  //     }),
+  //   );
+  //   console.log('AMapSdk 初始化完成', mapViewRef);
 
-    // 打印导航状态
-    console.log('Navigation State:', navigation.getState());
-    console.log('Can go back:', navigation.canGoBack());
+  //   // 打印导航状态
+  //   console.log('Navigation State:', navigation.getState());
+  //   console.log('Can go back:', navigation.canGoBack());
 
-    // 清理逻辑
-    return () => {
-      console.log('Hotel 页面卸载，清理高德地图资源');
-      // 清理 AMapSdk（如果 SDK 提供销毁方法，需查阅文档）
-      // AMapSdk.destroy(); // 示例，需确认是否有此 API
-      if (mapViewRef.current) {
-        // 尝试暂停或销毁 MapView（视 SDK 支持情况）
-        mapViewRef.current = null; // 清除引用
-      }
-    };
-  }, [navigation]);
+  //   // 清理逻辑
+  //   return () => {
+  //     console.log('Hotel 页面卸载，清理高德地图资源');
+  //     // 清理 AMapSdk（如果 SDK 提供销毁方法，需查阅文档）
+  //     // AMapSdk.destroy(); // 示例，需确认是否有此 API
+  //     if (mapViewRef.current) {
+  //       // 尝试暂停或销毁 MapView（视 SDK 支持情况）
+  //       mapViewRef.current = null; // 清除引用
+  //     }
+  //   };
+  // }, [navigation]);
 
 
   // 检查 MapView 是否可用

@@ -259,9 +259,9 @@ const styles = StyleSheet.create({
   },
   
   eventTitle: {
-    // fontSize: 18,
-    fontWeight: '600',
-    color: '#333',
+    fontSize: 12,
+    // fontWeight: '600',
+    // color: '#333',
     textAlign: 'center',
   },
   knowMore: {

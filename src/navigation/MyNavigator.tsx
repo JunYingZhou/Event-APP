@@ -5,12 +5,16 @@ import My from '../screens/My';
 
 const Stack = createNativeStackNavigator();
 
-const TicketNavigator = () => {
+const defaultScreenOptions = () => ({
+  headerShown: false,
+});
+
+const MyNavigator = () => {
   return (
     <Stack.Navigator>
-      <Stack.Screen name={NAVIGATION.my} component={My} />
+      <Stack.Screen name={NAVIGATION.my} component={My} options={defaultScreenOptions}  />
     </Stack.Navigator>
   );
 }
 
-export default TicketNavigator;
+export default MyNavigator;

@@ -16,7 +16,7 @@ import EventList from '../screens/EventList';
 import TabBarIcon from '../components/TabBarIcon';
 import TicketNavigator from './TicketNavigator';
 import HomeNavigator from './HomeNavigator';
-
+import MyNavigator from './MyNavigator';
 const Tab = createBottomTabNavigator();
 
 const AppNavigator = () => {
@@ -46,7 +46,7 @@ const AppNavigator = () => {
       <Tab.Navigator screenOptions={screenOptions}>
         <Tab.Screen name="Home" component={HomeNavigator} />
         <Tab.Screen name="Ticket" component={TicketNavigator} />
-        <Tab.Screen name="My" component={My} />
+        <Tab.Screen name="My" component={MyNavigator} />
       </Tab.Navigator>
     // </NavigationContainer>
   );

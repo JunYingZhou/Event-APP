@@ -14,21 +14,22 @@ import {
 import RootNavigator from './navigation/RootNavigator';
 
 import { SafeAreaView, Platform } from 'react-native';
-// import { AMapSdk } from 'react-native-amap3d';
-// AMapSdk.init(Platform.select({
-//   android: '5b76d1ddf6de5a5d652e4928c7fc86ab',
-//   ios: '5b76d1ddf6de5a5d652e4928c7fc86ab',
-// }));
+import { AMapSdk } from 'react-native-amap3d';
+AMapSdk.init(Platform.select({
+  android: '5b76d1ddf6de5a5d652e4928c7fc86ab',
+  ios: '5b76d1ddf6de5a5d652e4928c7fc86ab',
+}));
 
 function App(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'light';
   console.log('mode: ', isDarkMode)
   console.log('Platform: ', Platform.OS)
   console.log('StatusBar.currentHeight: ', StatusBar.currentHeight)
-  console.log('backgroundStyle: ', isDarkMode ? Colors.lighter : Colors.darker)
+  console.log('backgroundStyle: ', Colors.lighter , Colors.darker)
 
   const backgroundStyle = {
-    backgroundColor: isDarkMode ? Colors.lighter : Colors.darker,
+    // backgroundColor: isDarkMode ? Colors.lighter : Colors.darker,
+    backgroundColor: '#d31145',
     flex: 1,
   };
 
@@ -41,7 +42,7 @@ function App(): React.JSX.Element {
       }}
     >
       <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
+        barStyle={isDarkMode ? 'dark-content' : 'light-content'}
         backgroundColor={backgroundStyle.backgroundColor}
         translucent={false}
       />
