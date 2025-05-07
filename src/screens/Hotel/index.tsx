@@ -91,9 +91,6 @@ const Hotel: React.FC = () => {
           style={{ width: 26, height: 26 }}
           resizeMode="contain"
         />
-        <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Text style={{ color: '#fff', fontSize: 16 }}>AIA Tower</Text>
-        </TouchableOpacity>
       </View>
       <View style={styles.map}>
         <MapView
