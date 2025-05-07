@@ -116,7 +116,7 @@ const EventPhotoGallery: React.FC = () => {
       console.log('进入获取图片');
       const eventPictureId = await AsyncStorage.getItem('EventPictureId');
       console.log('获取的EventPictureId', eventPictureId);
-      const res: any = await getEventPicture(`https://graph.microsoft.com/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists/${eventPictureId}/items?$select=*&expand=fields(select=event_id,BUCategoryLookupId,BUCategory,*)&top=7`);
+      const res: any = await getEventPicture(`https://graph.microsoft.com/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists/${eventPictureId}/items?$select=*&expand=fields(select=event_id,BUCategoryLookupId,BUCategory,*)&top=100`);
       console.log('获取的EventPicture', res);
       let Allpicture = res.value;
       console.log(Allpicture, 'Allpicture');

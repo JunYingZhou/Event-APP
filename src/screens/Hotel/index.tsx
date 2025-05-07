@@ -10,7 +10,7 @@ import {
   Alert,
   BackHandler,
 } from 'react-native';
-import { MapView, Marker, AMapSdk } from 'react-native-amap3d';
+import { MapView, Marker, AMapSdk, Polyline } from 'react-native-amap3d';
 import { useNavigation } from '@react-navigation/native';
 
 // 坐标类型定义
