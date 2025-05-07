@@ -50,7 +50,7 @@ const Agenda: React.FC = () => {
     console.log('getAllListF');
     setLoading(true);
     let res = await getAllList(
-      '/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists',
+      'https://graph.microsoft.com/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists',
     );
     console.log('1', res.value);
     let tempData = res.value;
@@ -67,7 +67,7 @@ const Agenda: React.FC = () => {
   const getAgendaListF = async () => {
     const agendaId = await AsyncStorage.getItem('agendaId');
     let res: any = await getAgendaList(
-      `/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists/${agendaId}/items?$select=*&expand=fields`,
+      `https://graph.microsoft.com/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists/${agendaId}/items?$select=*&expand=fields`,
     );
     console.log('@@@', res);
     let agendaList = res.value;
