@@ -11,7 +11,6 @@ import {
 import {
   Colors,
 } from 'react-native/Libraries/NewAppScreen';
-// import Layout from './layout';
 import RootNavigator from './navigation/RootNavigator';
 
 import { SafeAreaView, Platform } from 'react-native';
@@ -19,6 +18,9 @@ import { SafeAreaView, Platform } from 'react-native';
 function App(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'light';
   console.log('mode: ', isDarkMode)
+  console.log('Platform: ', Platform.OS)
+  console.log('StatusBar.currentHeight: ', StatusBar.currentHeight)
+  console.log('backgroundStyle: ', isDarkMode ? Colors.lighter : Colors.darker)
 
   const backgroundStyle = {
     backgroundColor: isDarkMode ? Colors.lighter : Colors.darker,
