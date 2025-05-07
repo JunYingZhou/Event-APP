@@ -37,6 +37,8 @@
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIRequiredDeviceCapabilities</key>
+	<key>AMapApiKey</key>
+	<string>5b76d1ddf6de5a5d652e4928c7fc86ab</string>
 	<array>
 		<string>arm64</string>
 	</array>
