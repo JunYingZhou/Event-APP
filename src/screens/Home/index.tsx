@@ -38,7 +38,7 @@ const Home: React.FC = () => {
 
   const eventItems = [
     {id: 1, img: require('../../assets/image/profile.png'), title: 'My Profile', navigation: 'My'},
-    {id: 2, img: require('../../assets/image/message.png'), title: 'Speakers', navigation: 'Speakers Screen'},
+    {id: 2, img: require('../../assets/image/message.png'), title: 'Speakers', navigation: 'Executive Message Screen'},
     {id: 3, img: require('../../assets/image/agenda.png'), title: 'Agenda', navigation: 'Agenda Screen'},
     {id: 4, img: require('../../assets/image/photo.png'), title: 'Event Photo Gallery', navigation: 'Event Photo Gallery Screen'},
     {id: 5, img: require('../../assets/image/hotel.png'), title: 'Hotel', navigation: 'Hotel Screen'},

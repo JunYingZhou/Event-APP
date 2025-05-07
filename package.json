@@ -12,6 +12,7 @@
   "dependencies": {
     "@pingtou/rn-vant": "^1.0.0",
     "@react-native-async-storage/async-storage": "^2.1.2",
+    "@react-native-community/geolocation": "^3.4.0",
     "@react-native-picker/picker": "^2.11.0",
     "@react-navigation/bottom-tabs": "^7.3.10",
     "@react-navigation/native": "^7.1.6",
@@ -21,6 +22,7 @@
     "lodash-es": "^4.17.21",
     "react": "19.0.0",
     "react-native": "0.79.0",
+    "react-native-amap3d": "^3.2.4",
     "react-native-config": "^1.5.5",
     "react-native-image-picker": "^8.2.0",
     "react-native-image-viewing": "^0.2.2",

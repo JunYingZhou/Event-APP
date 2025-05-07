@@ -10,6 +10,8 @@ export const NAVIGATION = {
     EventMessage: 'Event Message Screen',
     EventPhotoGallery: 'Event Photo Gallery Screen',
     QRScan: 'QRScan Screen',
+    Hotel: 'Hotel Screen',
+    ExecutiveMessage: 'Executive Message Screen',
   };
   
   export const TABS = {

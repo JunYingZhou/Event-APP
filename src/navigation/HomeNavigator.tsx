@@ -8,6 +8,8 @@ import AgendaListItem from '../screens/AgendaListItem';
 import AgendaDetail from '../screens/AgendaDetail';
 import EventMessage from '../screens/EventMessage';
 import EventPhotoGallery from '../screens/PhotoGallery';
+import Hotel from '../screens/Hotel';
+import ExecutiveMessage from '../screens/ExecutiveMessage/ExecutiveMessage';
 const Stack = createNativeStackNavigator();
 
 const HomeNavigator = () => {
@@ -24,6 +26,8 @@ const HomeNavigator = () => {
       <Stack.Screen name={NAVIGATION.agendaDetail} component={AgendaDetail} options={defaultScreenOptions}/>
       <Stack.Screen name={NAVIGATION.EventMessage} component={EventMessage} options={defaultScreenOptions}/>
       <Stack.Screen name={NAVIGATION.EventPhotoGallery} component={EventPhotoGallery} options={defaultScreenOptions}/>
+      <Stack.Screen name={NAVIGATION.Hotel} component={Hotel} options={defaultScreenOptions}/>
+      <Stack.Screen name={NAVIGATION.ExecutiveMessage} component={ExecutiveMessage} options={defaultScreenOptions}/>
     </Stack.Navigator>
   );
 }

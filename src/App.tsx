@@ -14,6 +14,11 @@ import {
 import RootNavigator from './navigation/RootNavigator';
 
 import { SafeAreaView, Platform } from 'react-native';
+// import { AMapSdk } from 'react-native-amap3d';
+// AMapSdk.init(Platform.select({
+//   android: '5b76d1ddf6de5a5d652e4928c7fc86ab',
+//   ios: '5b76d1ddf6de5a5d652e4928c7fc86ab',
+// }));
 
 function App(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'light';
