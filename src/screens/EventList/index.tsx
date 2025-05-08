@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, use } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   View,
   Text,
@@ -12,7 +12,11 @@ import {
   Alert,
   ActivityIndicator,
   RefreshControl,
+  StatusBar,
+  useColorScheme,
+  Platform,
 } from 'react-native';
+
 import { useFocusEffect } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import useUserStore from '../../store/useUserStore';
@@ -29,26 +33,30 @@ const EventList: React.FC = () => {
   const { token, setToken, clearToken } = useTokenStore();
   const { eventInfo, setEventInfo, clearEventInfo } = useEventStore();
   const [signInKey, setSignInKey] = useState(Date.now());
-
-  // const [eventInfo, setEventInfo] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [showCamera, setShowCamera] = useState(false);
   const navigation = useNavigation();
   const [eventList, setEventList] = useState<any[]>([]);
-  
+  const isDarkMode = useColorScheme() === 'light';
+
   useFocusEffect(
-     useCallback(() => {
-      console.log('进入Tab页面', token, 'storage --->' ,AsyncStorage.getItem('token'));
-      if(token === ''){
+    useCallback(() => {
+      console.log(
+        '进入Tab页面',
+        token,
+        'storage --->',
+        AsyncStorage.getItem('token'),
+      );
+      if (token === '') {
         console.log('token is empty');
         setSignInKey(Date.now());
       }
       return () => {
         console.log('leave page , clear something');
       };
-    }, []));
-
+    }, [token]),
+  );
 
   const getUserInfoF = async () => {
     try {
@@ -67,7 +75,7 @@ const EventList: React.FC = () => {
       );
       await setUser(res.data?.result?.user_info);
       await setToken(res.data?.result?.token || '');
-      await AsyncStorage.setItem('token', res.data?.result?.token); // Store token
+      await AsyncStorage.setItem('token', res.data?.result?.token);
       setLoading(false);
     } catch (error: any) {
       console.error('sign in failed', error);
@@ -80,12 +88,17 @@ const EventList: React.FC = () => {
     try {
       setLoading(true);
       let res: any = await getMyEvent(
-        `https://graph.microsoft.com/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists/36764c0e-f5e8-49d9-b9ad-2f335f87f7a2/items?$select=fields&expand=fields(select=event_id,user_id,user_idLookupId,event_id_x003a__x0020_event_titl,event_id_x003a__x0020_event_enti,user_id_x003a__x0020_user_full_n,user_id_x003a__x0020_user_name,user_id_x003a__x0020_user_entity,event_id_x003a__x0020_event_star,event_id_x003a__x0020_event_end_)&$filter=fields/user_id/user_id eq '${user?.user_id}'`
+        `https://graph.microsoft.com/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists/36764c0e-f5e8-49d9-b9ad-2f335f87f7a2/items?$select=fields&expand=fields(select=event_id,user_id,user_idLookupId,event_id_x003a__x0020_event_titl,event_id_x003a__x0020_event_enti,user_id_x003a__x0020_user_full_n,user_id_x003a__x0020_user_name,user_id_x003a__x0020_user_entity,event_id_x003a__x0020_event_star,event_id_x003a__x0020_event_end_)&$filter=fields/user_id/user_id eq '${user?.user_id}'`,
       );
       console.log('event list --->', res.value);
       let listValue = res?.value || [];
-      listValue = listValue.filter((val: any) => val.fields.event_id_x003a__x0020_event_enti === 'Group');
-      listValue = listValue.filter((item: any) => new Date(item.fields.event_id_x003a__x0020_event_star) > new Date());
+      listValue = listValue.filter(
+        (val: any) => val.fields.event_id_x003a__x0020_event_enti === 'Group',
+      );
+      listValue = listValue.filter(
+        (item: any) =>
+          new Date(item.fields.event_id_x003a__x0020_event_star) > new Date(),
+      );
       console.log('filtered event list', listValue);
       setEventList(listValue);
       setLoading(false);
@@ -97,7 +110,7 @@ const EventList: React.FC = () => {
   };
 
   useEffect(() => {
-    if (user && token && token != '') {
+    if (user && token && token !== '') {
       getMyEventList();
     }
   }, [user, token]);
@@ -105,7 +118,6 @@ const EventList: React.FC = () => {
   const onRefresh = async () => {
     setRefreshing(true);
     setRefreshing(false);
-    // await getUserInfoF();
     await getMyEventList();
   };
 
@@ -114,20 +126,19 @@ const EventList: React.FC = () => {
       eventId: event.event_id,
       eventTitle: event.event_id_x003a__x0020_event_titl,
     };
-    // AsyncStorage.setItem('eventInfo', JSON.stringify(eventInfo));
-    setEventInfo(eventInfo as any)
+    setEventInfo(eventInfo as any);
     navigation.navigate('Home', { screen: 'Home Screen' });
   };
 
   const getSignInStart = () => {
-    console.log('弹窗点击了')
-    setLoading(true)
-  }
+    console.log('弹窗点击了');
+    setLoading(true);
+  };
 
   const getSignInCB = () => {
-    console.log('弹窗点击了')
-    setLoading(false)
-  }
+    console.log('弹窗点击了');
+    setLoading(false);
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -171,8 +182,7 @@ const EventList: React.FC = () => {
               Group Event App
             </Text>
           </ImageBackground>
-          {token ? 
-          (
+          {token ? (
             <View style={styles.ListInfo}>
               {eventList.length > 0 ? (
                 eventList.map((item, idx) => (
@@ -194,13 +204,14 @@ const EventList: React.FC = () => {
                   </TouchableOpacity>
                 ))
               ) : (
-                <Text style={styles.noEvents}>No upcoming group events found.</Text>
+                <Text style={styles.noEvents}>
+                  No upcoming group events found.
+                </Text>
               )}
             </View>
           ) : (
-            // <SignIn onClose={() => getSignInCB()} onStart = {() => getSignInStart()} />
             <SignIn
-              key={signInKey} // 使用动态 key 强制重新加载
+              key={signInKey}
               onClose={() => getSignInCB()}
               onStart={() => getSignInStart()}
             />
@@ -210,7 +221,6 @@ const EventList: React.FC = () => {
       <Modal visible={loading} transparent={true} animationType="none">
         <View style={styles.loadingOverlay}>
           <ActivityIndicator size="large" color="#d31145" />
-          {/* <Text style={{ marginTop: 10, color: '#fff' }}>...</Text> */}
         </View>
       </Modal>
       {showCamera && (
@@ -279,7 +289,7 @@ const styles = StyleSheet.create({
     color: '#666E75',
     marginTop: 6,
     marginRight: 28,
-    textAlign: "right"
+    textAlign: 'right',
   },
   noEvents: {
     fontSize: 16,

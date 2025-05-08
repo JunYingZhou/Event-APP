@@ -41,11 +41,20 @@ function App(): React.JSX.Element {
         paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
       }}
     >
-      <StatusBar
-        barStyle={isDarkMode ? 'dark-content' : 'light-content'}
+      {/* <StatusBar
+        // barStyle={isDarkMode ? 'dark-content' : 'light-content'}
         backgroundColor={backgroundStyle.backgroundColor}
         translucent={false}
-      />
+      /> */}
+        <StatusBar
+            animated={true}
+            hidden={false}
+            backgroundColor={backgroundStyle.backgroundColor}
+            translucent={false}
+            barStyle={isDarkMode ? 'dark-content' : 'light-content'}
+            showHideTransition={'fade'}
+            networkActivityIndicatorVisible={true}
+        />
       <RootNavigator />
     </SafeAreaView>
   );
