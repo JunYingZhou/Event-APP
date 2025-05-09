@@ -29,22 +29,57 @@ export const QRScan: React.FC = () => {
 
   const appState = useRef(AppState.currentState);
 
+  // const requestCameraPermission = async () => {
+  //   try {
+  //     const status = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.CAMERA);
+  //     if (status === PermissionsAndroid.RESULTS.GRANTED) {
+  //       setHasPermission(true);
+  //     } else {
+  //       setHasPermission(false);
+  //       Alert.alert(
+  //         '权限提示',
+  //         '请前往设置开启摄像头权限以继续使用扫码功能',
+  //         [{ text: '去设置', onPress: () => Linking.openSettings() }],
+  //         { cancelable: false }
+  //       );
+  //     }
+  //   } catch (err) {
+  //     console.error(err);
+  //     setHasPermission(false);
+  //   }
+  // };
   const requestCameraPermission = async () => {
     try {
-      const status = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.CAMERA);
-      if (status === PermissionsAndroid.RESULTS.GRANTED) {
-        setHasPermission(true);
+      if (Platform.OS === 'android') {
+        const status = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.CAMERA);
+        if (status === PermissionsAndroid.RESULTS.GRANTED) {
+          setHasPermission(true);
+        } else {
+          setHasPermission(false);
+          Alert.alert(
+            'Permission Denied',
+            'Please enable camera permissions in settings to use the QR scanner.',
+            [{ text: 'Go to Settings', onPress: () => Linking.openSettings() }],
+            { cancelable: false }
+          );
+        }
       } else {
-        setHasPermission(false);
-        Alert.alert(
-          '权限提示',
-          '请前往设置开启摄像头权限以继续使用扫码功能',
-          [{ text: '去设置', onPress: () => Linking.openSettings() }],
-          { cancelable: false }
-        );
+        // iOS
+        const permission: any = await Camera.requestCameraPermission();
+        if (permission === 'authorized') {
+          setHasPermission(true);
+        } else {
+          setHasPermission(false);
+          Alert.alert(
+            'Permission Denied',
+            'Please enable camera permissions in settings to use the QR scanner.',
+            [{ text: 'Go to Settings', onPress: () => Linking.openSettings() }],
+            { cancelable: false }
+          );
+        }
       }
     } catch (err) {
-      console.error(err);
+      console.error('Error requesting camera permission:', err);
       setHasPermission(false);
     }
   };
