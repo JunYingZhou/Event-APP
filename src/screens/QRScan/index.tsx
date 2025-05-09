@@ -66,7 +66,7 @@ export const QRScan: React.FC = () => {
       } else {
         // iOS
         const permission: any = await Camera.requestCameraPermission();
-        if (permission === 'authorized') {
+        if (permission === 'granted') {
           setHasPermission(true);
         } else {
           setHasPermission(false);

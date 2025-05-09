@@ -148,7 +148,7 @@ const Ticket: React.FC = () => {
           }
       }else {
         const permission: any = await Camera.requestCameraPermission();
-        if (permission === 'authorized') {
+        if (permission === 'granted') {
           console.log('Camera permission given');
           setShowCamera(true); // 显示 QRScan 组件
         } else {
