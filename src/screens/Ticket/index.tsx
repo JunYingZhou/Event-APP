@@ -15,7 +15,8 @@ import {
   ActivityIndicator,
   RefreshControl,
   TextInput,
-  PermissionsAndroid
+  PermissionsAndroid,
+  Platform
 } from 'react-native';
 import {launchCamera} from 'react-native-image-picker';
 import useUserStore from '../../store/useUserStore/index';
@@ -28,7 +29,7 @@ import * as Keychain from 'react-native-keychain';
 import { useNavigation } from '@react-navigation/native';
 import { NAVIGATION } from '../../constants/navigation';
 import { QRScan } from '../../components/QRScan';
-
+import { Camera } from 'react-native-vision-camera';
 
 const Ticket: React.FC = () => {
   const {user, setUser, clearUser} = useUserStore();
@@ -127,24 +128,39 @@ const Ticket: React.FC = () => {
 
   const requestCameraPermission = async () => {
     try {
-      const granted = await PermissionsAndroid.request(
-        PermissionsAndroid.PERMISSIONS.CAMERA,
-        {
-          title: "App Camera Permission",
-          message:"App needs access to your camera ",
-          buttonNeutral: "Ask Me Later",
-          buttonNegative: "Cancel",
-          buttonPositive: "OK"
+      if (Platform.OS === 'android') {
+          const granted = await PermissionsAndroid.request(
+            PermissionsAndroid.PERMISSIONS.CAMERA,
+            {
+              title: "App Camera Permission",
+              message:"App needs access to your camera ",
+              buttonNeutral: "Ask Me Later",
+              buttonNegative: "Cancel",
+              buttonPositive: "OK"
+            }
+          );
+          if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+            console.log("Camera permission given");
+            // openCamera();
+            navigation.navigate('Ticket', { screen: 'QRScan Screen' });
+          } else {
+            console.log("Camera permission denied");
+          }
+      }else {
+        const permission: any = await Camera.requestCameraPermission();
+        if (permission === 'authorized') {
+          console.log('Camera permission given');
+          setShowCamera(true); // 显示 QRScan 组件
+        } else {
+          console.log('Camera permission denied');
+          Alert.alert(
+            '权限拒绝',
+            '请在设置中启用相机权限以使用扫描功能',
+            [{ text: '去设置', onPress: () => Linking.openSettings() }],
+          );
         }
-      );
-      if (granted === PermissionsAndroid.RESULTS.GRANTED) {
-        console.log("Camera permission given");
-        // openCamera();
-        navigation.navigate('Ticket', { screen: 'QRScan Screen' });
-      } else {
-        console.log("Camera permission denied");
       }
-    } catch (err) {
+      } catch (err) {
       console.warn(err);
     }
   };
