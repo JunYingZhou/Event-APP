@@ -50,6 +50,7 @@ export const QRScan: React.FC = () => {
   // };
   const requestCameraPermission = async () => {
     try {
+      console.log('Requesting camera permission...', Platform.OS);
       if (Platform.OS === 'android') {
         const status = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.CAMERA);
         if (status === PermissionsAndroid.RESULTS.GRANTED) {
