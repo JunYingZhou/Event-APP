@@ -158,7 +158,7 @@ const Home: React.FC = () => {
               style={{
                 color: 'white',
                 fontSize: 32,
-                fontWeight: '400',
+                fontWeight: '700',
                 textAlign: 'center',
                 paddingLeft: 16,
                 position: 'absolute',

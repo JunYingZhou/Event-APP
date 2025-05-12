@@ -173,7 +173,7 @@ const EventList: React.FC = () => {
               style={{
                 color: 'white',
                 fontSize: 32,
-                fontWeight: '400',
+                fontWeight: '700',
                 textAlign: 'center',
                 paddingLeft: 16,
                 position: 'absolute',
@@ -280,8 +280,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   eventTitle: {
-    fontSize: 16,
-    fontWeight: '600',
+    fontSize: 18,
+    // fontWeight: '600',
     color: '#d31145',
   },
   knowMore: {

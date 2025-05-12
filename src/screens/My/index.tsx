@@ -165,15 +165,14 @@ const My: React.FC = () => {
   const SureToLogout = async() => {
     await clearUser();
     await clearToken();
-    AsyncStorage.removeItem('token');
-    AsyncStorage.removeItem('userPhoto');
+    await AsyncStorage.removeItem('token');
+    await AsyncStorage.removeItem('userPhoto');
+    await AsyncStorage.removeItem('userEmail');
+    await AsyncStorage.removeItem('userPwd');
     setUserAvatar(null);
     setShowLogoutModal(false);
     setShowDeleteModal(false);
-    // setTimeout(() => {
-    //   console.log('logout success', token)
     navigation.navigate("Home" as never)
-    // }, 1000)
   };
 
   const CancelLogout = () => {

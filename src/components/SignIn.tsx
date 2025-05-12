@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { Image, View, Text, StyleSheet, Modal, ImageBackground, TextInput, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import useTokenStore from '../store/useTokenStore';
 import useUserStore  from '../store/useUserStore';
 import { UserSignIn } from "../api/user/index"
@@ -33,6 +33,8 @@ const SignIn = ({onClose, onStart}: {onClose: () => void, onStart: () => void} )
             setToken(res.result?.token);
             console.log('user token', token)
             onClose()
+            AsyncStorage.setItem("userEmail", userEmail)
+            AsyncStorage.setItem("userPwd", code)
             navigation.navigate("Home" as never)
             setVisible(false)   
         } catch (error: any) {

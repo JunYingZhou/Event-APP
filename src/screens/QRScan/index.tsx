@@ -107,6 +107,7 @@ export const QRScan: React.FC = () => {
   });
 
   useEffect(() => {
+    console.log('QRScan component mounted', device);
     requestCameraPermission();
     const sub = AppState.addEventListener('change', handleAppStateChange);
     return () => sub.remove();

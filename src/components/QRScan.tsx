@@ -13,35 +13,74 @@ import {
 } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import { Camera, useCameraDevice, useCodeScanner } from 'react-native-vision-camera';
+import { useNavigation } from '@react-navigation/native';
 
 const { width } = Dimensions.get('window');
 const SCAN_SIZE = width * 0.7;
 
-export const QRScan: React.FC = () => {
+export const QRScan1: React.FC = () => {
   const device = useCameraDevice('back');
   const isFocused = useIsFocused();
+  const navigation = useNavigation();
+
 
   const [hasPermission, setHasPermission] = useState<boolean | null>(null);
   const [scanned, setScanned] = useState(false);
 
   const appState = useRef(AppState.currentState);
 
+  // const requestCameraPermission = async () => {
+  //   try {
+  //     const status = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.CAMERA);
+  //     if (status === PermissionsAndroid.RESULTS.GRANTED) {
+  //       setHasPermission(true);
+  //     } else {
+  //       setHasPermission(false);
+  //       Alert.alert(
+  //         '权限提示',
+  //         '请前往设置开启摄像头权限以继续使用扫码功能',
+  //         [{ text: '去设置', onPress: () => Linking.openSettings() }],
+  //         { cancelable: false }
+  //       );
+  //     }
+  //   } catch (err) {
+  //     console.error(err);
+  //     setHasPermission(false);
+  //   }
+  // };
   const requestCameraPermission = async () => {
     try {
-      const status = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.CAMERA);
-      if (status === PermissionsAndroid.RESULTS.GRANTED) {
-        setHasPermission(true);
+      console.log('Requesting camera permission...', Platform.OS);
+      if (Platform.OS === 'android') {
+        const status = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.CAMERA);
+        if (status === PermissionsAndroid.RESULTS.GRANTED) {
+          setHasPermission(true);
+        } else {
+          setHasPermission(false);
+          Alert.alert(
+            'Permission Denied',
+            'Please enable camera permissions in settings to use the QR scanner.',
+            [{ text: 'Go to Settings', onPress: () => Linking.openSettings() }],
+            { cancelable: false }
+          );
+        }
       } else {
-        setHasPermission(false);
-        Alert.alert(
-          '权限提示',
-          '请前往设置开启摄像头权限以继续使用扫码功能',
-          [{ text: '去设置', onPress: () => Linking.openSettings() }],
-          { cancelable: false }
-        );
+        // iOS
+        const permission: any = await Camera.requestCameraPermission();
+        if (permission === 'granted') {
+          setHasPermission(true);
+        } else {
+          setHasPermission(false);
+          Alert.alert(
+            'Permission Denied',
+            'Please enable camera permissions in settings to use the QR scanner.',
+            [{ text: 'Go to Settings', onPress: () => Linking.openSettings() }],
+            { cancelable: false }
+          );
+        }
       }
     } catch (err) {
-      console.error(err);
+      console.error('Error requesting camera permission:', err);
       setHasPermission(false);
     }
   };
@@ -60,6 +99,7 @@ export const QRScan: React.FC = () => {
       setScanned(true);
       const code = codes[0]?.value;
       console.log(`✅ 扫描成功: ${code}`);
+      navigation.goBack();
       Alert.alert('扫码成功', code || '未识别到内容', [
         { text: '继续扫码', onPress: () => setScanned(false) },
       ]);
@@ -67,6 +107,7 @@ export const QRScan: React.FC = () => {
   });
 
   useEffect(() => {
+    console.log('QRScan component mounted', device);
     requestCameraPermission();
     const sub = AppState.addEventListener('change', handleAppStateChange);
     return () => sub.remove();
@@ -150,7 +191,7 @@ const styles = StyleSheet.create({
     top: 0,
     width: 30,
     height: 4,
-    backgroundColor: '#00FF00',
+    backgroundColor: '#d31145',
   },
   borderTopRight: {
     position: 'absolute',
@@ -158,7 +199,7 @@ const styles = StyleSheet.create({
     top: 0,
     width: 30,
     height: 4,
-    backgroundColor: '#00FF00',
+    backgroundColor: '#d31145',
   },
   borderBottomLeft: {
     position: 'absolute',
@@ -166,7 +207,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     width: 30,
     height: 4,
-    backgroundColor: '#00FF00',
+    backgroundColor: '#d31145',
   },
   borderBottomRight: {
     position: 'absolute',
@@ -174,6 +215,6 @@ const styles = StyleSheet.create({
     bottom: 0,
     width: 30,
     height: 4,
-    backgroundColor: '#00FF00',
+    backgroundColor: '#d31145',
   },
 });
