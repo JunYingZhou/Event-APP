@@ -156,17 +156,17 @@ const My: React.FC = () => {
       reader.readAsDataURL(res); // Read blob as base64
       setLoading(false);
     } catch (error: any) {
-      console.error('fetch avatar failed', error);
-      if (error.status === 401 || error.status === 403) {
-        try {
-          await getNewToken();
-          await getUserAvatarF();
-        } catch (retryError) {
-          console.error('Retry failed', retryError);
-        }
-      } else {
-        // Alert.alert('Failed', error.message || 'Unable to fetch avatar');
-      }
+      // console.error('fetch avatar failed', error);
+      // if (error.status === 401 || error.status === 403) {
+      //   try {
+      //     await getNewToken();
+      //     await getUserAvatarF();
+      //   } catch (retryError) {
+      //     console.error('Retry failed', retryError);
+      //   }
+      // } else {
+      //   // Alert.alert('Failed', error.message || 'Unable to fetch avatar');
+      // }
       setLoading(false);
     }
   };

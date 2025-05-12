@@ -43,25 +43,30 @@ const AgendaListItem: React.FC<{ route: any }> = ({ route }) => {
   const { ItemInfo } = route.params;
 
   const getAgendaListItemF = async () => {
-    // setLoading(true);
-    if (listInfo) {
-      return;
+    try {
+      if (listInfo) {
+        return;
+      }
+      console.log('getAllListF');
+      setLoading(true);
+      let res = await getAgendaListItem(
+        `https://graph.microsoft.com/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists`,
+      );
+      console.log('1', res.value);
+      let tempData = res.value;
+      let Agenda = tempData.filter((item: any) => {
+        return item.displayName === 'EventAgandaLC';
+      });
+      console.log(Agenda);
+      await AsyncStorage.setItem('agendaId', Agenda[0].id);
+      setListInfo(res.value);
+      console.log('1 complete');
+      await getAgendaListF();
+    } catch (error) {
+      setLoading(false)
     }
-    console.log('getAllListF');
-    setLoading(true);
-    let res = await getAgendaListItem(
-      `https://graph.microsoft.com/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists`,
-    );
-    console.log('1', res.value);
-    let tempData = res.value;
-    let Agenda = tempData.filter((item: any) => {
-      return item.displayName === 'EventAgandaLC';
-    });
-    console.log(Agenda);
-    await AsyncStorage.setItem('agendaId', Agenda[0].id);
-    setListInfo(res.value);
-    console.log('1 complete');
-    await getAgendaListF();
+    // setLoading(true);
+
   };
 
   const getAgendaListF = async () => {

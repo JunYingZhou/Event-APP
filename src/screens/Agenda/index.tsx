@@ -38,51 +38,61 @@ const Agenda: React.FC = () => {
   const navigation = useNavigation();
 
   const getAllListF = async () => {
-    if (listInfo) {
-      return;
+    try {
+      if (listInfo) {
+        return;
+      }
+      console.log('getAllListF');
+      setLoading(true);
+      let res = await getAllList(
+        'https://graph.microsoft.com/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists',
+      );
+      console.log('1', res.value);
+      let tempData = res.value;
+      let Agenda = tempData.filter((item: any) => {
+        return item.displayName === 'EventAgandaLC';
+      });
+      console.log(Agenda);
+      await AsyncStorage.setItem('agendaId', Agenda[0].id);
+      setListInfo(res.value);
+      console.log('1 complete');
+      await getAgendaListF();
+    } catch (error) {
+      setLoading(false)
     }
-    console.log('getAllListF');
-    setLoading(true);
-    let res = await getAllList(
-      'https://graph.microsoft.com/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists',
-    );
-    console.log('1', res.value);
-    let tempData = res.value;
-    let Agenda = tempData.filter((item: any) => {
-      return item.displayName === 'EventAgandaLC';
-    });
-    console.log(Agenda);
-    await AsyncStorage.setItem('agendaId', Agenda[0].id);
-    setListInfo(res.value);
-    console.log('1 complete');
-    await getAgendaListF();
+
   };
 
   const getAgendaListF = async () => {
-    const agendaId = await AsyncStorage.getItem('agendaId');
-    let res: any = await getAgendaList(
-      `https://graph.microsoft.com/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists/${agendaId}/items?$select=*&expand=fields`,
-    );
-    console.log('@@@', res);
-    let agendaList = res.value;
-    let agendaDateList: any = [];
-    console.log(agendaDateList);
-    for (let i = 0; i < agendaList.length; i++) {
-      if (
-        !agendaDateList.find(
-          (item: any) =>
-            item.fields.agenda_level1 == agendaList[i].fields.agenda_level1 &&
-            item.fields.agande_level2 == agendaList[i].fields.agande_level2,
-        )
-      ) {
-        agendaDateList.push(agendaList[i]);
-        console.log(agendaDateList);
+    try {
+      const agendaId = await AsyncStorage.getItem('agendaId');
+      let res: any = await getAgendaList(
+        `https://graph.microsoft.com/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists/${agendaId}/items?$select=*&expand=fields`,
+      );
+      console.log('@@@', res);
+      let agendaList = res.value;
+      let agendaDateList: any = [];
+      console.log(agendaDateList);
+      for (let i = 0; i < agendaList.length; i++) {
+        if (
+          !agendaDateList.find(
+            (item: any) =>
+              item.fields.agenda_level1 == agendaList[i].fields.agenda_level1 &&
+              item.fields.agande_level2 == agendaList[i].fields.agande_level2,
+          )
+        ) {
+          agendaDateList.push(agendaList[i]);
+          console.log(agendaDateList);
+        }
       }
+      setAgendaList(agendaDateList);
+      console.log('agendaList', agendaList, 'listInfo', listInfo);
+      setLoading(false);
+      setVisible(false);
+    } catch (error) {
+      setLoading(false)
     }
-    setAgendaList(agendaDateList);
-    console.log('agendaList', agendaList, 'listInfo', listInfo);
-    setLoading(false);
-    setVisible(false);
+
   };
 
   useEffect(() => {

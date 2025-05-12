@@ -68,10 +68,9 @@ const Ticket: React.FC = () => {
       console.log('res token', res.data?.result?.token, token, user);
       setLoading(false); 
       } catch (error: any) {
-          console.error('sign in failed', error)
-          Alert.alert("Failed", error.message)
-          setLoading(false); 
-
+        console.error('sign in failed', error)
+        Alert.alert("Failed", error.message)
+        setLoading(false); 
       }
 
   };
