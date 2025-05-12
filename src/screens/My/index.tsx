@@ -117,8 +117,8 @@ const My: React.FC = () => {
     } catch (error: any) {
       console.error('Failed to refresh token', error);
       // Alert.alert('Error', 'Session expired. Please sign in again.');
-      clearToken();
-      clearUser();
+      // clearToken();
+      // clearUser();
       setShowSignInModal(true);
       throw error;
     }

@@ -28,7 +28,6 @@ const useTokenStore = create<State>((set) => ({
       console.log('Removing token from AsyncStorage');
       await AsyncStorage.removeItem('token');
       networkService.clearAccessToken();
-      console.log('Token removed from AsyncStorage', await AsyncStorage.getItem('token'));
     } catch (error) {
       console.error('Failed to remove token from AsyncStorage:', error);
     }

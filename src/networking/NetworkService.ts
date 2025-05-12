@@ -40,11 +40,15 @@ export class NetworkService {
 
   setAccessToken(token: string): void {
     this.client.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+    console.log('setAccessToken', this.client.defaults.headers);
   }
 
-  clearAccessToken(): void {
+  async clearAccessToken(): Promise<void> {
     delete this.client.defaults.headers.common['Authorization'];
+    await AsyncStorage.removeItem('token');
+    console.log('clearAccessToken', this.client.defaults.headers.common['Authorization']);
   }
+  
 
   async request<T = any>(config: AxiosRequestConfig): Promise<T> {
     console.log('client', this.client);

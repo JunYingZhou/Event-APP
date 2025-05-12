@@ -21,30 +21,32 @@ export const resInterceptor = {
 
     if (errorResponse.status === 401) {
       try {
+        console.log("尝试自动登录...");
         const userEmail = await AsyncStorage.getItem('userEmail');
-        const userPassword = await AsyncStorage.getItem('userPwd');
 
         console.log("userEmail:", userEmail)
 
         if (userEmail) {
           const res = await UserSignIn(
-            { user_identify: userEmail, user_pwd: userPassword },
+            { user_identify: userEmail, user_pwd: '' },
             "https://prod-21.southeastasia.logic.azure.com/workflows/6d3cfd69182f413ebe203aec44998567/triggers/manual/paths/invoke/checkuser?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=2dxp8CR57GAiQcT4s_x1YeuJQZIi3Rf5c4VscbddkZY"
           );
 
           const { result } = res;
+          console.log("自动登录结果:", result);
 
           if (result?.token && result?.user_info) {
             // 注意这里调用 .getState()，避免在拦截器中直接使用 hooks
-            useUserStore.getState().setUser(result.user_info);
             useTokenStore.getState().setToken(result.token);
             await AsyncStorage.setItem("token", result.token);
 
             await AsyncStorage.setItem("userEmail", userEmail);
+            console.log("自动登录成功，已更新用户信息");
           } else {
             // 登录失败，清除状态
-            useUserStore.getState().clearUser();
-            useTokenStore.getState().clearToken();
+            console.warn("自动登录失败，清除用户信息");
+            // useUserStore.getState().clearUser();
+            // useTokenStore.getState().clearToken();
             await AsyncStorage.removeItem("userEmail");
             await AsyncStorage.removeItem("userPwd");
             await AsyncStorage.removeItem("token");
@@ -55,8 +57,8 @@ export const resInterceptor = {
         }
       } catch (e) {
         console.error("处理401时出错", e);
-        useUserStore.getState().clearUser();
-        useTokenStore.getState().clearToken();
+        // useUserStore.getState().clearUser();
+        // useTokenStore.getState().clearToken();
       }
     }
 

@@ -7,7 +7,7 @@ import useUserStore  from '../store/useUserStore';
 import { UserSignIn } from "../api/user/index"
 import { useNavigation } from '@react-navigation/native';
 import { NAVIGATION } from '../constants/navigation';
-
+import { networkService } from '../networking/NetworkService';
 
 const SignIn = ({onClose, onStart}: {onClose: () => void, onStart: () => void} ) => {
     const {user, setUser, clearUser} = useUserStore();
@@ -37,6 +37,9 @@ const SignIn = ({onClose, onStart}: {onClose: () => void, onStart: () => void} )
             AsyncStorage.setItem("userEmail", userEmail)
             AsyncStorage.setItem("userPwd", code)
             navigation.navigate("Home" as never)
+            // setTimeout(async() => {
+            // networkService.clearAccessToken()
+            // }, 15000)
             setVisible(false)   
         } catch (error: any) {
             console.error('sign in failed', error)
