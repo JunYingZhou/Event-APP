@@ -12,8 +12,8 @@ import {
   Colors,
 } from 'react-native/Libraries/NewAppScreen';
 import RootNavigator from './navigation/RootNavigator';
-
-import { SafeAreaView, Platform } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Platform } from 'react-native';
 import { AMapSdk } from 'react-native-amap3d';
 AMapSdk.init(Platform.select({
   android: '5b76d1ddf6de5a5d652e4928c7fc86ab',
@@ -38,7 +38,7 @@ function App(): React.JSX.Element {
       style={{
         flex: 1,
         backgroundColor: backgroundStyle.backgroundColor,
-        paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
+        // paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
       }}
     >
       {/* <StatusBar
