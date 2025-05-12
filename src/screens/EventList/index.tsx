@@ -3,7 +3,6 @@ import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
   ScrollView,
   ImageBackground,
   TouchableOpacity,
@@ -141,7 +140,7 @@ const EventList: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <ScrollView
         contentContainerStyle={styles.scrollContainer}
         refreshControl={
@@ -228,7 +227,7 @@ const EventList: React.FC = () => {
           {/* <CameraScreen onClose={() => setShowCamera(false)} /> */}
         </Modal>
       )}
-    </SafeAreaView>
+    </View>
   );
 };
 

@@ -3,7 +3,6 @@ import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
   ScrollView,
   ImageBackground,
   TouchableOpacity,
@@ -211,7 +210,7 @@ const Ticket: React.FC = () => {
   }
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <ScrollView
         contentContainerStyle={styles.scrollContainer}
         refreshControl={
@@ -345,7 +344,7 @@ const Ticket: React.FC = () => {
           <QRScan />
         </Modal>
       )}
-    </SafeAreaView>
+    </View>
   );
 };
 

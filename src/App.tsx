@@ -12,13 +12,15 @@ import {
   Colors,
 } from 'react-native/Libraries/NewAppScreen';
 import RootNavigator from './navigation/RootNavigator';
-import { SafeAreaView } from 'react-native-safe-area-context';
+// import { View } from 'react-native-safe-area-context';
 import { Platform } from 'react-native';
 import { AMapSdk } from 'react-native-amap3d';
 AMapSdk.init(Platform.select({
   android: '5b76d1ddf6de5a5d652e4928c7fc86ab',
   ios: '5b76d1ddf6de5a5d652e4928c7fc86ab',
 }));
+import { getStatusBarHeight } from 'react-native-status-bar-height';
+
 
 function App(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'light';
@@ -26,7 +28,9 @@ function App(): React.JSX.Element {
   console.log('Platform: ', Platform.OS)
   console.log('StatusBar.currentHeight: ', StatusBar.currentHeight)
   console.log('backgroundStyle: ', Colors.lighter , Colors.darker)
-
+  const statusBarHeight = getStatusBarHeight();  // iOS: 44（刘海） / Android: 状态栏高度
+  console.log('StatusBar Height:', statusBarHeight);
+  
   const backgroundStyle = {
     // backgroundColor: isDarkMode ? Colors.lighter : Colors.darker,
     backgroundColor: '#d31145',
@@ -34,11 +38,11 @@ function App(): React.JSX.Element {
   };
 
   return (
-    <SafeAreaView
+    <View
       style={{
         flex: 1,
         backgroundColor: backgroundStyle.backgroundColor,
-        // paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
+        paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : statusBarHeight,
       }}
     >
       {/* <StatusBar
@@ -56,7 +60,7 @@ function App(): React.JSX.Element {
             networkActivityIndicatorVisible={true}
         />
       <RootNavigator />
-    </SafeAreaView>
+    </View>
   );
 }
 

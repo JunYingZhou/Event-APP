@@ -1,9 +1,8 @@
 import React from 'react';
 import {
-  View,
   Text,
   StyleSheet,
-  SafeAreaView,
+  View,
   ScrollView,
   ImageBackground,
   TouchableOpacity,
@@ -252,7 +251,7 @@ const getThumbnailsF = (id: any) => {
     setImage(url);
   }
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <ScrollView
         contentContainerStyle={styles.scrollContainer}
         refreshControl={
@@ -371,7 +370,7 @@ const getThumbnailsF = (id: any) => {
           saveToLocalByLongPress={false}
         />
       </Modal>
-    </SafeAreaView>
+    </View>
   );
 };
 

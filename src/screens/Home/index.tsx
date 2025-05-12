@@ -3,7 +3,6 @@ import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
   ScrollView,
   ImageBackground,
   TouchableOpacity,
@@ -126,7 +125,7 @@ const Home: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <ScrollView
         contentContainerStyle={styles.scrollContainer}
         refreshControl={
@@ -202,7 +201,7 @@ const Home: React.FC = () => {
           {/* <Text style={{ marginTop: 10, color: '#fff' }}>...</Text> */}
         </View>
       </Modal>
-    </SafeAreaView>
+    </View>
   );
 };
 

@@ -3,7 +3,6 @@ import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
   ScrollView,
   ImageBackground,
   TouchableOpacity,
@@ -135,7 +134,7 @@ const AgendaDetail: React.FC<{route: any}> = ({route}) => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <ScrollView
         contentContainerStyle={styles.scrollContainer}
         refreshControl={
@@ -239,7 +238,7 @@ const AgendaDetail: React.FC<{route: any}> = ({route}) => {
           {/* <Text style={{marginTop: 10, color: '#fff'}}>...</Text> */}
         </View>
       </Modal>
-    </SafeAreaView>
+    </View>
   );
 };
 

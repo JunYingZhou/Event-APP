@@ -3,7 +3,6 @@ import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
   ScrollView,
   ImageBackground,
   TouchableOpacity,
@@ -111,7 +110,7 @@ const Agenda: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <StatusBar barStyle="light-content" backgroundColor="#d31145" />
       <ScrollView
         contentContainerStyle={styles.scrollContainer}
@@ -224,7 +223,7 @@ const Agenda: React.FC = () => {
           <ActivityIndicator size="large" color="#d31145" />
         </View>
       </Modal>
-    </SafeAreaView>
+    </View>
   );
 };
 

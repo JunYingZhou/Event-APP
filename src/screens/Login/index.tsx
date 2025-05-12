@@ -1,12 +1,12 @@
 import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, Button } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Button } from 'react-native';
 import useUserStore from '../../store/useUserStore/index'
 
 const Login = () => {
   const { user, setUser, clearUser } = useUserStore();
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContainer}>
         {/* 页面标题 */}
         <View style={styles.header}>
@@ -21,7 +21,7 @@ const Login = () => {
           <Button title="退出登录" onPress={() => clearUser()} />
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 };
 
