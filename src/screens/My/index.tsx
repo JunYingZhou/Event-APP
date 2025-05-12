@@ -51,7 +51,7 @@ const My: React.FC = () => {
         // const storedToken = await AsyncStorage.getItem('token');
         const storageToken = await AsyncStorage.getItem('token')
         console.log('token123131231231231', token, storageToken);
-        if (token === 'no token' || !storageToken) {
+        if (!storageToken) {
           setTimeout(() => {
             navigation.navigate("Home" as never)
           }, 300);
@@ -94,7 +94,7 @@ const My: React.FC = () => {
       setLoading(false);
     } catch (error: any) {
       console.error('sign in failed', error);
-      Alert.alert('Failed', error.message);
+      // Alert.alert('Failed', error.message);
       setLoading(false);
     }
   };
@@ -116,7 +116,7 @@ const My: React.FC = () => {
       return newToken;
     } catch (error: any) {
       console.error('Failed to refresh token', error);
-      Alert.alert('Error', 'Session expired. Please sign in again.');
+      // Alert.alert('Error', 'Session expired. Please sign in again.');
       clearToken();
       clearUser();
       setShowSignInModal(true);
@@ -165,7 +165,7 @@ const My: React.FC = () => {
           console.error('Retry failed', retryError);
         }
       } else {
-        Alert.alert('Failed', error.message || 'Unable to fetch avatar');
+        // Alert.alert('Failed', error.message || 'Unable to fetch avatar');
       }
       setLoading(false);
     }
@@ -190,6 +190,7 @@ const My: React.FC = () => {
     await AsyncStorage.removeItem('userPhoto');
     await AsyncStorage.removeItem('userEmail');
     await AsyncStorage.removeItem('userPwd');
+    await AsyncStorage.removeItem('token');
     setUserAvatar(null);
     setShowLogoutModal(false);
     setShowDeleteModal(false);

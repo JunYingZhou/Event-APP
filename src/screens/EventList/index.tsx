@@ -78,7 +78,7 @@ const EventList: React.FC = () => {
       setLoading(false);
     } catch (error: any) {
       console.error('sign in failed', error);
-      Alert.alert('Failed', error.message);
+      // Alert.alert('Failed', error.message);
       setLoading(false);
     }
   };
@@ -103,13 +103,13 @@ const EventList: React.FC = () => {
       setLoading(false);
     } catch (error: any) {
       console.error('get event list failed', error);
-      Alert.alert('Failed', error.message);
+      // Alert.alert('Failed', error.message);
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    if (user && token && token !== '') {
+    if (user && token && token !== 'no token') {
       getMyEventList();
     }
   }, [user, token]);

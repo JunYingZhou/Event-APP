@@ -69,7 +69,7 @@ const Home: React.FC = () => {
       setLoading(false);
     } catch (error: any) {
       console.error('sign in failed', error);
-      Alert.alert('Failed', error.message);
+      // Alert.alert('Failed', error.message);
       setLoading(false);
     }
   };
@@ -89,7 +89,7 @@ const Home: React.FC = () => {
       setLoading(false);
     } catch (error: any) {
       console.error('get event list failed', error);
-      Alert.alert('Failed', error.message);
+      // Alert.alert('Failed', error.message);
       setLoading(false);
     }
   };

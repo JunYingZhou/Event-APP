@@ -87,7 +87,7 @@ const AgendaListItem: React.FC<{ route: any }> = ({ route }) => {
       setVisible(false); 
     } catch (error: any) {
       console.error('get event list failed', error);
-      Alert.alert('Failed', error.message);
+      // Alert.alert('Failed', error.message);
       setLoading(false);
     }
   };
