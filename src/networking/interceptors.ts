@@ -38,6 +38,7 @@ export const resInterceptor = {
             // 注意这里调用 .getState()，避免在拦截器中直接使用 hooks
             useUserStore.getState().setUser(result.user_info);
             useTokenStore.getState().setToken(result.token);
+            await AsyncStorage.setItem("token", result.token);
 
             await AsyncStorage.setItem("userEmail", userEmail);
           } else {
