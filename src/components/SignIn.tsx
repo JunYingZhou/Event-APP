@@ -31,6 +31,7 @@ const SignIn = ({onClose, onStart}: {onClose: () => void, onStart: () => void} )
             console.log('user login', res.result?.token)
             setUser(res.result?.user_info);
             setToken(res.result?.token);
+            await AsyncStorage.setItem("token", res.result?.token)
             console.log('user token', token)
             onClose()
             AsyncStorage.setItem("userEmail", userEmail)

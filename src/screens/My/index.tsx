@@ -1,4 +1,4 @@
-import React, { useState, useEffect, use } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   View,
   Text,
@@ -17,8 +17,7 @@ import useUserStore from '../../store/useUserStore';
 import useTokenStore from '../../store/useTokenStore';
 import { getUserInfo, getUserAvatar } from '../../api/user';
 import { useNavigation } from '@react-navigation/native';
-import { NAVIGATION } from '../../constants/navigation';
-import SignIn from '../../components/SignIn';
+import { useFocusEffect } from '@react-navigation/native';
 
 const My: React.FC = () => {
   const { user, setUser, clearUser } = useUserStore();
@@ -46,16 +45,39 @@ const My: React.FC = () => {
     }
   }, [user]);
 
+  useFocusEffect(
+    useCallback(() => {
+      const checkTokenAndFetch = async () => {
+        // const storedToken = await AsyncStorage.getItem('token');
+        const storageToken = await AsyncStorage.getItem('token')
+        console.log('token123131231231231', token, storageToken);
+        if (token === 'no token' || !storageToken) {
+          setTimeout(() => {
+            navigation.navigate("Home" as never)
+          }, 300);
+        }
+      };
+      checkTokenAndFetch();
+    }, [])
+  );
+  
+
   const getUserInfoF = async () => {
     try {
-      if (token && user) {
+      if (token && token != 'no token' && user) {
         console.log('token', token);
         await getUserAvatarF()
         return;
       }
+      const userEmail = await AsyncStorage.getItem('userEmail');
+      console.log('userEmail', userEmail);
+      if(userEmail === null){
+        navigation.navigate("Home" as never)
+        return;
+      }
       setLoading(true);
-      let data = {
-        userEmail: 'Jack-JK.Ye@aia.com',
+      let data: any = {
+        userEmail: userEmail,
         Password: '',
       };
       let res = await getUserInfo(
@@ -65,7 +87,7 @@ const My: React.FC = () => {
       await setUser(res.data?.result?.user_info);
       await setToken(res.data?.result?.token);
       await AsyncStorage.setItem('token', res.data?.result?.token || ''); // Store token
-      await AsyncStorage.setItem('user_identify', data.userEmail);
+      await AsyncStorage.setItem('userEmail', data.userEmail);
       await AsyncStorage.setItem('user_pwd', data.Password);
       setData(res);
       res && setVisible(false);

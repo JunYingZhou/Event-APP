@@ -46,6 +46,7 @@ export const resInterceptor = {
             useTokenStore.getState().clearToken();
             await AsyncStorage.removeItem("userEmail");
             await AsyncStorage.removeItem("userPwd");
+            await AsyncStorage.removeItem("token");
             console.warn("自动登录失败，已清除用户信息");
           }
         } else {

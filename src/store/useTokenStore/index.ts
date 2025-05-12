@@ -8,7 +8,7 @@ interface State {
 }
 
 const useTokenStore = create<State>((set) => ({
-  token: '',
+  token: 'no token',
 
   setToken: async (token: string) => {
     set({ token });
@@ -23,7 +23,7 @@ const useTokenStore = create<State>((set) => ({
   },
 
   clearToken: async () => {
-    set({ token: '' });
+    set({ token: 'no token' });
     try {
       console.log('Removing token from AsyncStorage');
       await AsyncStorage.removeItem('token');

@@ -47,8 +47,8 @@ const EventList: React.FC = () => {
         'storage --->',
         AsyncStorage.getItem('token'),
       );
-      if (token === '') {
-        console.log('token is empty');
+      if (token === 'no token') {
+        console.log('token is empty', token);
         setSignInKey(Date.now());
       }
       return () => {
@@ -181,7 +181,7 @@ const EventList: React.FC = () => {
               Group Event App
             </Text>
           </ImageBackground>
-          {token ? (
+          {token !== 'no token' ? (
             <View style={styles.ListInfo}>
               {eventList.length > 0 ? (
                 eventList.map((item, idx) => (
