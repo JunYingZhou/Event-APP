@@ -28,7 +28,7 @@ import CameraScreen from '../../components/CameraScreen';
 import * as Keychain from 'react-native-keychain';
 import { useNavigation } from '@react-navigation/native';
 import { NAVIGATION } from '../../constants/navigation';
-import { QRScan } from '../../components/QRScan';
+import { QRScan } from '../../screens/QRScan/index';
 import { Camera } from 'react-native-vision-camera';
 
 const Ticket: React.FC = () => {
