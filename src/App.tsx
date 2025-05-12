@@ -42,7 +42,7 @@ function App(): React.JSX.Element {
       style={{
         flex: 1,
         backgroundColor: backgroundStyle.backgroundColor,
-        paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : statusBarHeight + 10,
+        paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : statusBarHeight + 15,
       }}
     >
       {/* <StatusBar
