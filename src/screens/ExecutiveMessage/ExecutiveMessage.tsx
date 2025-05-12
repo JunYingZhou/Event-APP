@@ -15,80 +15,80 @@ const screenHeight = Dimensions.get('window').height;
 
 const USERS = [
   {
-    avatar: require('../../assets/image/1.png'),
+    avatar: require('../../assets/image/MyGrey.png'),
     name: 'Lee Yuan Siong',
     description: 'AIA Group Chief Executive and President',
     summary: '',
   },
   {
-    avatar: require('../../assets/image/2.png'),
+    avatar: require('../../assets/image/MyGrey.png'),
     name: 'Mari Elka Pangestu',
     description: 'AIA Group Board Director',
     summary: '',
   },
   {
-    avatar: require('../../assets/image/3.png'),
+    avatar: require('../../assets/image/MyGrey.png'),
     name: 'Nor Shamsiah Mohd Yunus',
     description: 'AIA Group Board Director',
     summary: '',
   },
   {
-    avatar: require('../../assets/image/4.png'),
+    avatar: require('../../assets/image/MyGrey.png'),
     name: 'Herve Lievore',
     description: 'Market Economist and Investment Consultant',
     summary: '',
   },
   {
-    avatar: require('../../assets/image/5.png'),
+    avatar: require('../../assets/image/MyGrey.png'),
     name: 'Garth Jones',
     description: 'AIA Group Chief Financial Officer',
     summary: '',
   },
   {
-    avatar: require('../../assets/image/6.png'),
+    avatar: require('../../assets/image/MyGrey.png'),
     name: 'Leo Grepin',
     description: 'AIA Group Chief Strategy Officer',
     summary: '',
   },
   {
-    avatar: require('../../assets/image/7.png'),
+    avatar: require('../../assets/image/MyGrey.png'),
     name: 'Tan Hak Leh',
     description: 'AIA Group Regional Chief Executive',
     summary: '',
   },
   {
-    avatar: require('../../assets/image/8.png'),
+    avatar: require('../../assets/image/MyGrey.png'),
     name: 'Jacky Chan',
     description:
       'AIA Group Regional Chief Executive and Chief Distribution Officer',
     summary: '',
   },
   {
-    avatar: require('../../assets/image/9.png'),
+    avatar: require('../../assets/image/MyGrey.png'),
     name: 'Biswa Misra',
     description: 'AIA Group Chief Technology and Operations Officer',
     summary: '',
   },
   {
-    avatar: require('../../assets/image/10.png'),
+    avatar: require('../../assets/image/MyGrey.png'),
     name: 'Stuart A. Spencer',
     description: 'AIA Group Chief Marketing Officer',
     summary: '',
   },
   {
-    avatar: require('../../assets/image/11.png'),
+    avatar: require('../../assets/image/MyGrey.png'),
     name: 'David Ku',
     description: 'Chief Executive Officer, WeBank',
     summary: '',
   },
   {
-    avatar: require('../../assets/image/12.png'),
+    avatar: require('../../assets/image/MyGrey.png'),
     name: 'Peter Hinssen',
     description: 'Entrepreneur, keynote speaker and author',
     summary: '',
   },
   {
-    avatar: require('../../assets/image/13.png'),
+    avatar: require('../../assets/image/MyGrey.png'),
     name: 'Melati Wijsen',
     description:
       'AIA Global Ambassador and Founder, YOUTHTOPIA and Bye Bye Plastics',
@@ -110,11 +110,16 @@ function ExecutiveMessage(): React.JSX.Element {
       onPress={() => OpenDetails(item)}
       style={styles.ContentDl}>
       <View style={styles.ContentDt}>
-        <Image source={item.avatar} style={styles.ContentImage} />
+        <Image source={item.avatar} resizeMode='contain' style={styles.ContentImage} />
       </View>
       <View style={styles.ContentDd}>
-        <Text style={styles.Title}>{item.name}</Text>
-        <Text style={styles.KnowMore}>{item.description}</Text>
+        <Text style={styles.Title}>
+          Leader {item.name.slice(0, 1)}
+          </Text>
+        <Text style={styles.KnowMore}>
+          {/* {item.description} */}
+          Director
+          </Text>
       </View>
     </TouchableOpacity>
   );
@@ -153,11 +158,15 @@ function ExecutiveMessage(): React.JSX.Element {
           onRequestClose={() => setShowModal(false)}>
           <View style={styles.MessageModal}>
             <View style={styles.dd}>
-              <Image source={selectedItem.avatar} style={styles.avatar} />
+              <Image source={selectedItem.avatar} resizeMode='contain' style={styles.avatar} />
               <View style={styles.PeopleName}>
-                <Text style={styles.Title}>{selectedItem.name}</Text>
+                <Text style={styles.Title}>
+                  {/* {selectedItem.name} */}
+                  Leader {selectedItem.name.slice(0, 1)}
+                  </Text>
                 <Text style={styles.description}>
-                  {selectedItem.description}
+                  {/* {selectedItem.description} */}
+                  Director
                 </Text>
               </View>
               {/* </View> */}
@@ -165,18 +174,20 @@ function ExecutiveMessage(): React.JSX.Element {
               <View>
                 <View style={styles.PeopleDescription}>
                   <Text>
-                    Mr. Lee Yuan Siong, aged 58, is an Executive Director and
+                    {/* Mr. Lee Yuan Siong, aged 58, is an Executive Director and
                     the Group Chief Executive and President of the company
                     having been appointed on 1 June 2020. Mr. Lee is also a
                     member of the Risk Committee of the company. He joined the
                     Group in March 2020 and has more than 30 years of experience
                     in the insurance sector. He is a director of various
                     companies within the Group including acting as Chairman and
-                    Chief Executive Officer of AIA Company Limited.
+                    Chief Executive Officer of AIA Company Limited. */}
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit ea, quasi obcaecati voluptas perferendis est possimus animi provident minima ratione nemo libero vel optio nulla ab similique cum fugit doloremque.
                   </Text>
                   <Text>
-                    Prior to his current role, Mr. Lee was an executive director
-                    of Ping An Insurance.
+                    {/* Prior to his current role, Mr. Lee was an executive director
+                    of Ping An Insurance. */}
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit ea, quasi obcaecati voluptas perferendis est possimus animi
                   </Text>
                 </View>
                 <TouchableOpacity
