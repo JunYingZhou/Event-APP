@@ -80,7 +80,11 @@ export const QRScan: React.FC = () => {
       Alert.alert('扫码成功', code || '未识别到内容', [
         { text: '继续扫码', onPress: () => setScanned(false) },
       ]);
-      navigation.goBack();
+      setTimeout(() => {
+        setScanned(false);
+        navigation.goBack();
+      }, 200);
+      // navigation.goBack();
     },
   });
 
