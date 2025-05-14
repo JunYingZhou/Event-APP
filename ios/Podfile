@@ -23,6 +23,8 @@ target 'TssTemplate' do
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
   
+  pod 'AMap3DMap', '~> 9.6.0'
+  
   pod 'react-native-amap3d', :path => '../node_modules/react-native-amap3d'
 
   post_install do |installer|
