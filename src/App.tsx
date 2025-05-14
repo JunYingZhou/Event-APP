@@ -28,7 +28,7 @@ function App(): React.JSX.Element {
   console.log('Platform: ', Platform.OS)
   console.log('StatusBar.currentHeight: ', StatusBar.currentHeight)
   console.log('backgroundStyle: ', Colors.lighter , Colors.darker)
-  const statusBarHeight = getStatusBarHeight();  // iOS: 44（刘海） / Android: 状态栏高度
+  const statusBarHeight = getStatusBarHeight();
   console.log('StatusBar Height:', statusBarHeight);
   
   const backgroundStyle = {
@@ -42,7 +42,7 @@ function App(): React.JSX.Element {
       style={{
         flex: 1,
         backgroundColor: backgroundStyle.backgroundColor,
-        paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : statusBarHeight + 5,
+        paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : statusBarHeight,
       }}
     >
       {/* <StatusBar
