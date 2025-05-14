@@ -10,10 +10,10 @@ import {
   Dimensions,
   StyleSheet,
   ActivityIndicator,
+  Pressable,
 } from 'react-native';
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { Camera, useCameraDevice, useCodeScanner } from 'react-native-vision-camera';
-import { useNavigation } from '@react-navigation/native';
 
 const { width } = Dimensions.get('window');
 const SCAN_SIZE = width * 0.7;
@@ -23,31 +23,10 @@ export const QRScan: React.FC = () => {
   const isFocused = useIsFocused();
   const navigation = useNavigation();
 
-
   const [hasPermission, setHasPermission] = useState<boolean | null>(null);
   const [scanned, setScanned] = useState(false);
-
   const appState = useRef(AppState.currentState);
 
-  // const requestCameraPermission = async () => {
-  //   try {
-  //     const status = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.CAMERA);
-  //     if (status === PermissionsAndroid.RESULTS.GRANTED) {
-  //       setHasPermission(true);
-  //     } else {
-  //       setHasPermission(false);
-  //       Alert.alert(
-  //         '权限提示',
-  //         '请前往设置开启摄像头权限以继续使用扫码功能',
-  //         [{ text: '去设置', onPress: () => Linking.openSettings() }],
-  //         { cancelable: false }
-  //       );
-  //     }
-  //   } catch (err) {
-  //     console.error(err);
-  //     setHasPermission(false);
-  //   }
-  // };
   const requestCameraPermission = async () => {
     try {
       console.log('Requesting camera permission...', Platform.OS);
@@ -65,7 +44,6 @@ export const QRScan: React.FC = () => {
           );
         }
       } else {
-        // iOS
         const permission: any = await Camera.requestCameraPermission();
         if (permission === 'granted') {
           setHasPermission(true);
@@ -107,7 +85,6 @@ export const QRScan: React.FC = () => {
   });
 
   useEffect(() => {
-    console.log('QRScan component mounted', device);
     requestCameraPermission();
     const sub = AppState.addEventListener('change', handleAppStateChange);
     return () => sub.remove();
@@ -140,6 +117,11 @@ export const QRScan: React.FC = () => {
         video={false}
         codeScanner={codeScanner}
       />
+
+      {/* 返回按钮 */}
+      <Pressable style={styles.backButton} onPress={() => navigation.goBack()}>
+        <Text style={styles.backButtonText}>{'< 返回'}</Text>
+      </Pressable>
 
       <View style={styles.overlay}>
         <Text style={styles.tipText}>将二维码放入框内自动扫描</Text>
@@ -216,5 +198,17 @@ const styles = StyleSheet.create({
     width: 30,
     height: 4,
     backgroundColor: '#d31145',
+  },
+  backButton: {
+    position: 'absolute',
+    top: Platform.OS === 'ios' ? 50 : 20,
+    left: 20,
+    padding: 10,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    borderRadius: 20,
+  },
+  backButtonText: {
+    color: '#fff',
+    fontSize: 16,
   },
 });
