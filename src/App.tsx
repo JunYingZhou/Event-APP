@@ -37,6 +37,7 @@ function App(): React.JSX.Element {
     flex: 1,
   };
 
+  
   return (
     <View
       style={{

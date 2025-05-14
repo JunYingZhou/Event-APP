@@ -77,6 +77,7 @@ const EventPhotoGallery: React.FC = () => {
     try {
       const photoFolderId = await AsyncStorage.getItem('photoFolderId');
       // const eventInfo = await AsyncStorage.getItem('eventInfo');
+      console.log('获取的photoFolderId', photoFolderId);
       const res: any = await getEventPhotoFolder(`https://graph.microsoft.com/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists/${photoFolderId}/items?$select=*&expand=fields`)
       console.log('获取的EventPhotoFolder', res);
       let eventList = res.value;
@@ -115,7 +116,8 @@ const EventPhotoGallery: React.FC = () => {
       console.log('进入获取图片');
       const eventPictureId = await AsyncStorage.getItem('EventPictureId');
       console.log('获取的EventPictureId', eventPictureId);
-      const res: any = await getEventPicture(`https://graph.microsoft.com/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists/${eventPictureId}/items?$select=*&expand=fields(select=event_id,BUCategoryLookupId,BUCategory,*)&top=100`);
+      if(eventPictureId && eventPictureId != null) {
+        const res: any = await getEventPicture(`https://graph.microsoft.com/v1.0/sites/bfe36caf-8b36-44b0-9d99-694f732b2f59/lists/${eventPictureId}/items?$select=*&expand=fields(select=event_id,BUCategoryLookupId,BUCategory,*)&top=100`);
       console.log('获取的EventPicture', res);
       let Allpicture = res.value;
       console.log(Allpicture, 'Allpicture');
@@ -138,6 +140,7 @@ const EventPhotoGallery: React.FC = () => {
         console.log(Allpicture, 'Allpicture');
         setAllData(Allpicture);
         setPictureList(filterList);
+      }
       }
     } catch (error) {
       console.log(error);
