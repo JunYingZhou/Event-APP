@@ -148,7 +148,8 @@ const Ticket: React.FC = () => {
         const permission: any = await Camera.requestCameraPermission();
         if (permission === 'granted') {
           console.log('Camera permission given');
-          setShowCamera(true); // 显示 QRScan 组件
+          navigation.navigate('Ticket', { screen: 'QRScan Screen' });
+          // setShowCamera(true); // 显示 QRScan 组件
         } else {
           console.log('Camera permission denied');
           Alert.alert(
@@ -338,11 +339,11 @@ const Ticket: React.FC = () => {
           {/* <Text style={{marginTop: 10, color: '#fff'}}>...</Text> */}
         </View>
       </Modal>
-      {showCamera && (
+      {/* {showCamera && (
         <Modal visible={true} animationType="slide">
           <QRScan />
         </Modal>
-      )}
+      )} */}
     </View>
   );
 };
