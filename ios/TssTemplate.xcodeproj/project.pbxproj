@@ -117,9 +117,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		13B07F861A680F5B00A75B9A /* A Event */ = {
+		13B07F861A680F5B00A75B9A /* TssTemplate */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "A Event" */;
+			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "TssTemplate" */;
 			buildPhases = (
 				C38B50BA6285516D6DCD4F65 /* [CP] Check Pods Manifest.lock */,
 				13B07F871A680F5B00A75B9A /* Sources */,
@@ -133,7 +133,7 @@
 			);
 			dependencies = (
 			);
-			name = "A Event";
+			name = TssTemplate;
 			productName = TssTemplate;
 			productReference = 13B07F961A680F5B00A75B9A /* TssTemplate.app */;
 			productType = "com.apple.product-type.application";
@@ -164,7 +164,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				13B07F861A680F5B00A75B9A /* A Event */,
+				13B07F861A680F5B00A75B9A /* TssTemplate */,
 			);
 		};
 /* End PBXProject section */
@@ -288,6 +288,7 @@
 				ENABLE_BITCODE = NO;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				INFOPLIST_FILE = TssTemplate/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "A Event";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				"IPHONEOS_DEPLOYMENT_TARGET[sdk=iphoneos*]" = 11.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -319,6 +320,7 @@
 				DEVELOPMENT_TEAM = 9GJ5AHC42Q;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = armv7;
 				INFOPLIST_FILE = TssTemplate/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "A Event";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				"IPHONEOS_DEPLOYMENT_TARGET[sdk=iphoneos*]" = 11.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -488,7 +490,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "A Event" */ = {
+		13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "TssTemplate" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				13B07F941A680F5B00A75B9A /* Debug */,

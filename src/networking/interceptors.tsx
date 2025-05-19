@@ -66,7 +66,7 @@ export const resInterceptor = {
         // useTokenStore.getState().clearToken();
       }
     }else{
-      Alert.alert("Error", errorResponse.message);
+      // Alert.alert("Error", errorResponse.message);
     }
 
     return Promise.reject(errorResponse);

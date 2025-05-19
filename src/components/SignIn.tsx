@@ -43,8 +43,11 @@ const SignIn = ({onClose, onStart}: {onClose: () => void, onStart: () => void} )
             setVisible(false)   
         } catch (error: any) {
             console.error('sign in failed', error)
+            Alert.alert("Error", "username or password is wrong");
             onClose()
         }
+	setUserEmail('');
+	setCode("")
     }
 
     const showSignUpModal = () => {
