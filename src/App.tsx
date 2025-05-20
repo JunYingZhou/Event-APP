@@ -12,6 +12,7 @@ import {
   Colors,
 } from 'react-native/Libraries/NewAppScreen';
 import RootNavigator from './navigation/RootNavigator';
+import Toast, { BaseToast, ErrorToast } from 'react-native-toast-message';
 // import { View } from 'react-native-safe-area-context';
 import { Platform } from 'react-native';
 import { AMapSdk } from 'react-native-amap3d';
@@ -37,6 +38,50 @@ function App(): React.JSX.Element {
     flex: 1,
   };
 
+
+const toastConfig = {
+  success: (props: any) => (
+    <BaseToast
+      {...props}
+      style={{
+        borderLeftColor: '#4CAF50',
+        backgroundColor: '#f0f0f0',
+        zIndex: 9999,
+      }}
+      contentContainerStyle={{ paddingHorizontal: 15 }}
+      text1Style={{
+        fontSize: 16,
+        fontWeight: 'bold',
+        color: 'black',
+      }}
+      text2Style={{
+        fontSize: 14,
+        color: 'gray',
+      }}
+    />
+  ),
+
+  error: (props: any) => (
+    <ErrorToast
+      {...props}
+      text1Style={{
+        fontSize: 18,
+        fontWeight: '600',
+        color: '#fff',
+      }}
+      text2Style={{
+        fontSize: 16,
+        color: '#eee',
+      }}
+      style={{
+        backgroundColor: '#D32F2F',
+        borderLeftColor: '#B71C1C',
+      }}
+    />
+  ),
+};
+
+
   
   return (
     <View
@@ -61,7 +106,8 @@ function App(): React.JSX.Element {
             networkActivityIndicatorVisible={true}
         />
       <RootNavigator />
-    </View>
+      <Toast config={toastConfig} />
+      </View>
   );
 }
 

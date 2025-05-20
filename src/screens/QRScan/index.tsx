@@ -12,6 +12,7 @@ import {
   ActivityIndicator,
   Pressable,
 } from 'react-native';
+import ToastUtils from '../../utils/toast';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { Camera, useCameraDevice, useCodeScanner } from 'react-native-vision-camera';
 
@@ -80,6 +81,7 @@ export const QRScan: React.FC = () => {
       // Alert.alert('扫码成功', code || '未识别到内容', [
       //   { text: '继续扫码', onPress: () => setScanned(false) },
       // ]);
+      ToastUtils.showInfo('code Info', code)
       setTimeout(() => {
         // setScanned(false);
         navigation.goBack();
@@ -123,11 +125,11 @@ export const QRScan: React.FC = () => {
 
       {/* 返回按钮 */}
       <Pressable style={styles.backButton} onPress={() => navigation.goBack()}>
-        <Text style={styles.backButtonText}>{'< 返回'}</Text>
+        <Text style={styles.backButtonText}>{'< Back'}</Text>
       </Pressable>
 
       <View style={styles.overlay}>
-        <Text style={styles.tipText}>将二维码放入框内自动扫描</Text>
+        <Text style={styles.tipText}>Put the QR code inside the frame to scan it automatically</Text>
 
         <View style={styles.scanBox}>
           <View style={styles.borderTopLeft} />
@@ -162,6 +164,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     position: 'absolute',
     top: 80,
+    textAlign: 'center',
   },
   scanBox: {
     width: SCAN_SIZE,

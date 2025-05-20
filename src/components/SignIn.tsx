@@ -1,6 +1,8 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { Image, View, Text, StyleSheet, Modal, ImageBackground, TextInput, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
+// import Toast from 'react-native-toast-message';
+import ToastUtils from '../utils/toast';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import useTokenStore from '../store/useTokenStore';
 import useUserStore  from '../store/useUserStore';
@@ -40,13 +42,22 @@ const SignIn = ({onClose, onStart}: {onClose: () => void, onStart: () => void} )
             // setTimeout(async() => {
             // networkService.clearAccessToken()
             // }, 15000)
-	    setUserEmail('');
-	    setCode("")
+            // Toast.show({
+            //   type: 'success', // 这里匹配你上面 config 里的 key
+            //   text1: 'Sign in successfully',
+            //   text2: 'Welcome back!',
+            //   position: 'top',
+            //   visibilityTime: 3000,
+            // });
+            ToastUtils.showSuccess('sign in successfully');
+            setUserEmail('');
+            setCode("")
             setVisible(false)   
         } catch (error: any) {
             console.error('sign in failed', error)
-	    setUserEmail('');
-	    setCode("")
+            setUserEmail('');
+            setCode("")
+            // ToastUtils.showError('username or password is wrong');
             Alert.alert("Error", "username or password is wrong");
             onClose()
         }

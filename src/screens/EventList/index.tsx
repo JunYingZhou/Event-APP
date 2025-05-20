@@ -94,11 +94,12 @@ const EventList: React.FC = () => {
       listValue = listValue.filter(
         (val: any) => val.fields.event_id_x003a__x0020_event_enti === 'Group',
       );
+      console.log('filtered1 event list', listValue);
       listValue = listValue.filter(
         (item: any) =>
           new Date(item.fields.event_id_x003a__x0020_event_star) > new Date(),
       );
-      console.log('filtered event list', listValue);
+      console.log('filtered2 event list', listValue);
       setEventList(listValue);
       setLoading(false);
     } catch (error: any) {
@@ -126,7 +127,13 @@ const EventList: React.FC = () => {
       eventTitle: event.event_id_x003a__x0020_event_titl,
     };
     setEventInfo(eventInfo as any);
-    navigation.navigate('Home', { screen: 'Home Screen' });
+    console.log('event info --->', eventInfo.eventTitle);
+    // 传递参数
+    // navigation.navigate('Home', { screen: 'Home Screen' }, { 'eventTitle':  eventInfo.eventTitle  });
+    navigation.navigate('Home', {
+      screen: 'Home Screen',
+      params: { eventTitleFromRoute: eventInfo.eventTitle },
+    });
   };
 
   const getSignInStart = () => {

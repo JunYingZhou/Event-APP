@@ -21,9 +21,11 @@ import { useNavigation } from '@react-navigation/native';
 import { NAVIGATION } from '../../constants/navigation';
 import SignIn from '../../components/SignIn';
 import useEventStore from '../../store/useEventStore';
-
+import { useRoute } from '@react-navigation/native';
 
 const Home: React.FC = () => {
+  const route = useRoute();
+  const { eventTitleFromRoute } = route.params || {} as any;
   const { user, setUser, clearUser } = useUserStore();
   const { eventInfo, setEventInfo, clearEventInfo } = useEventStore();
   const { token, setToken, clearToken } = useTokenStore();
@@ -53,6 +55,8 @@ const Home: React.FC = () => {
         return;
       }
       setLoading(true);
+      const userEmail = await AsyncStorage.getItem('userEmail');
+      console.log('userEmail', userEmail);
       let data = {
         userEmail: 'Jack-JK.Ye@aia.com',
         Password: '',
@@ -95,10 +99,9 @@ const Home: React.FC = () => {
   };
 
   useEffect(() => {
-    if (user && token) {
-      // getMyEventList();
-    }
     console.log("获取Item", eventInfo)
+    // 获取路由数据
+    console.log('eventTitleFromRoute', eventTitleFromRoute);
   }, [user, token]);
 
   const onRefresh = async () => {
@@ -163,7 +166,8 @@ const Home: React.FC = () => {
                 position: 'absolute',
                 top: 50,
               }}>
-              {eventInfo?.eventTitle}
+              {/* {eventInfo?.eventTitle} */}
+              {eventTitleFromRoute}
             </Text>
           </ImageBackground>
           {user && token ? (
