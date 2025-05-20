@@ -40,14 +40,16 @@ const SignIn = ({onClose, onStart}: {onClose: () => void, onStart: () => void} )
             // setTimeout(async() => {
             // networkService.clearAccessToken()
             // }, 15000)
+	    setUserEmail('');
+	    setCode("")
             setVisible(false)   
         } catch (error: any) {
             console.error('sign in failed', error)
+	    setUserEmail('');
+	    setCode("")
             Alert.alert("Error", "username or password is wrong");
             onClose()
         }
-	setUserEmail('');
-	setCode("")
     }
 
     const showSignUpModal = () => {
