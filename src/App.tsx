@@ -1,5 +1,5 @@
 import React from 'react';
-import type {PropsWithChildren} from 'react';
+import type { PropsWithChildren } from 'react';
 import {
   ScrollView,
   StatusBar,
@@ -21,6 +21,7 @@ AMapSdk.init(Platform.select({
   ios: '5b76d1ddf6de5a5d652e4928c7fc86ab',
 }));
 import { getStatusBarHeight } from 'react-native-status-bar-height';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 
 function App(): React.JSX.Element {
@@ -28,10 +29,10 @@ function App(): React.JSX.Element {
   console.log('mode: ', isDarkMode)
   console.log('Platform: ', Platform.OS)
   console.log('StatusBar.currentHeight: ', StatusBar.currentHeight)
-  console.log('backgroundStyle: ', Colors.lighter , Colors.darker)
+  console.log('backgroundStyle: ', Colors.lighter, Colors.darker)
   const statusBarHeight = getStatusBarHeight();
   console.log('StatusBar Height:', statusBarHeight);
-  
+
   const backgroundStyle = {
     // backgroundColor: isDarkMode ? Colors.lighter : Colors.darker,
     backgroundColor: '#d31145',
@@ -39,75 +40,80 @@ function App(): React.JSX.Element {
   };
 
 
-const toastConfig = {
-  success: (props: any) => (
-    <BaseToast
-      {...props}
-      style={{
-        borderLeftColor: '#4CAF50',
-        backgroundColor: '#f0f0f0',
-        zIndex: 9999,
-      }}
-      contentContainerStyle={{ paddingHorizontal: 15 }}
-      text1Style={{
-        fontSize: 16,
-        fontWeight: 'bold',
-        color: 'black',
-      }}
-      text2Style={{
-        fontSize: 14,
-        color: 'gray',
-      }}
-    />
-  ),
+  const toastConfig = {
+    success: (props: any) => (
+      <BaseToast
+        {...props}
+        style={{
+          borderLeftColor: '#4CAF50',
+          backgroundColor: '#f0f0f0',
+          zIndex: 9999,
+        }}
+        contentContainerStyle={{ paddingHorizontal: 15 }}
+        text1Style={{
+          fontSize: 16,
+          fontWeight: 'bold',
+          color: 'black',
+        }}
+        text2Style={{
+          fontSize: 14,
+          color: 'gray',
+        }}
+      />
+    ),
 
-  error: (props: any) => (
-    <ErrorToast
-      {...props}
-      text1Style={{
-        fontSize: 18,
-        fontWeight: '600',
-        color: '#fff',
-      }}
-      text2Style={{
-        fontSize: 16,
-        color: '#eee',
-      }}
-      style={{
-        backgroundColor: '#D32F2F',
-        borderLeftColor: '#B71C1C',
-      }}
-    />
-  ),
-};
+    error: (props: any) => (
+      <ErrorToast
+        {...props}
+        text1Style={{
+          fontSize: 18,
+          fontWeight: '600',
+          color: '#fff',
+        }}
+        text2Style={{
+          fontSize: 16,
+          color: '#eee',
+        }}
+        style={{
+          backgroundColor: '#D32F2F',
+          borderLeftColor: '#B71C1C',
+        }}
+      />
+    ),
+  };
 
 
-  
+
   return (
-    <View
-      style={{
-        flex: 1,
-        backgroundColor: backgroundStyle.backgroundColor,
-        paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : statusBarHeight,
-      }}
-    >
-      {/* <StatusBar
+    <SafeAreaProvider>
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: backgroundStyle.backgroundColor,
+          paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : statusBarHeight,
+        }}
+      >
+        {/* <StatusBar
         // barStyle={isDarkMode ? 'dark-content' : 'light-content'}
         backgroundColor={backgroundStyle.backgroundColor}
         translucent={false}
       /> */}
         <StatusBar
-            animated={true}
-            hidden={false}
-            backgroundColor={backgroundStyle.backgroundColor}
-            translucent={false}
-            barStyle={isDarkMode ? 'dark-content' : 'light-content'}
-            showHideTransition={'fade'}
-            networkActivityIndicatorVisible={true}
+          // animated={true}
+          // hidden={false}
+          // backgroundColor={backgroundStyle.backgroundColor}
+          backgroundColor="transparent"
+          translucent
+          barStyle={isDarkMode ? 'dark-content' : 'light-content'}
+          showHideTransition={'fade'}
+          networkActivityIndicatorVisible={true}
         />
-      <RootNavigator />
-      <Toast config={toastConfig} />
+        {/* <SafeAreaView style={{flex: 1}}> */}
+        <RootNavigator />
+        {/* </SafeAreaView> */}
+        <Toast config={toastConfig} />
       </View>
+    </SafeAreaProvider>
   );
 }
 
