@@ -146,6 +146,10 @@ const EventList: React.FC = () => {
     setLoading(false);
   };
 
+  const imgUrls = [require('../../assets/image/dt1.png'),
+      require('../../assets/image/dt2.png'),
+      require('../../assets/image/dt3.png')]
+
   return (
     <View style={styles.container}>
       <ScrollView
@@ -197,7 +201,7 @@ const EventList: React.FC = () => {
                     style={styles.eventItem}
                     onPress={() => navigateToEvent(item.fields)}>
                     <Image
-                      source={require('../../assets/image/dt1.png')}
+                      source={imgUrls[idx% imgUrls.length]}
                       style={styles.eventImage}
                       resizeMode="cover"
                     />
